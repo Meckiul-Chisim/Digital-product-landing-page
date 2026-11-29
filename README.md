@@ -1,75 +1,29 @@
-# React + TypeScript + Vite
+# Digital Product Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A data-driven storefront for digital products (Vite, React, TypeScript, Tailwind 4, React Router). GAIN SMART is the first catalogue entry; nothing in the code is specific to it.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+npm install
+npm run dev        # development
+npm run build      # typecheck, build, prerender per-route HTML, sitemap, robots
+npm run preview    # serve dist on :4173, then: node tests/e2e.mjs
 ```
+Set `VITE_SITE_URL=https://your-domain` at build time for canonical/Open Graph URLs and `sitemap.xml`. The build prints any `[[placeholder]]` still in the content.
+
+## Add a product (no React needed)
+See [docs/ADDING-PRODUCTS.md](docs/ADDING-PRODUCTS.md). In short: copy `src/data/products/_template.example.ts` to `<slug>.ts`, fill it in, set `status: 'published'`. The product page, catalogue entry, category listing, search entry and SEO tags appear automatically.
+
+## Payment
+Each Buy button links only to that product's own `paymentUrl` (https required). If it is missing or invalid, the page shows "Currently unavailable". There is no generic fallback link, no payment verification in the browser and no public download link. `src/lib/payment.ts` is the single decision point.
+
+## Before launch
+- Replace every `[[placeholder]]` (publisher name, dates, contact email, legal text); have legal pages reviewed professionally.
+- Set `site.name`, `site.contactEmail` in `src/config/site.ts`.
+- Confirm GAIN SMART's price and `paymentUrl` against the live listing.
+- Add real cover images (`cover` field) if desired; otherwise a typographic cover is drawn.
+- Set `VITE_SITE_URL`.
+
+## Future: secure delivery
+Currently the checkout provider delivers files. To self-host delivery later, keep it server-side and separate from this static site: payment-provider webhook (signature verified) → record order → issue a single-use, time-limited signed URL to a private object store → email it. Never place files in `public/`. Add this as a backend (serverless functions) without changing the catalogue format.
