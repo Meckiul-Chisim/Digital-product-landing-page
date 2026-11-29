@@ -123,3 +123,9 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.035em; text-wr
 [data-theme='light'] .site-grid {
   background-image: linear-gradient(to right, rgb(29 68 42 / .045) 1px, transparent 1px), linear-gradient(to bottom, rgb(29 68 42 / .045) 1px, transparent 1px);
 }
+
+[data-theme='light'] section.border-y {
+  background-color: #eaf1ea;
+}
+[data-theme='light'] section.border-y [class*="text-white/"] { color: rgb(23 37 28 / .68) !important; }
+[data-theme='light'] .site-header nav { border-color: var(--line); }
