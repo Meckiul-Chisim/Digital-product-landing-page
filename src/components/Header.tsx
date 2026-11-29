@@ -1,39 +1,45 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, Download } from 'lucide-react'
+import { Menu, X, ArrowUpRight, Layers3 } from 'lucide-react'
 import { site } from '../config/site'
 import { Container } from './ui'
 import { cn } from '../lib/cn'
 
 export const Brand = () => (
-  <Link to="/" className="flex items-center gap-2 font-display font-extrabold">
-    <span className="grid size-7 place-items-center rounded-md bg-accent text-accent-ink"><Download className="size-4" aria-hidden /></span>
-    {site.name}
+  <Link to="/" className="group flex items-center gap-3 font-display font-extrabold tracking-tight">
+    <span className="grid size-9 place-items-center rounded-xl border border-accent/30 bg-accent-soft text-accent transition-transform duration-300 group-hover:rotate-[-6deg]">
+      <Layers3 className="size-[18px]" aria-hidden />
+    </span>
+    <span className="text-[15px] sm:text-base">{site.name}<span className="ml-1 text-accent">.</span></span>
   </Link>
 )
 
 export default function Header() {
   const { pathname } = useLocation()
   const [openAt, setOpenAt] = useState<string | null>(null)
-  const open = openAt === pathname // menu closes automatically on navigation
+  const open = openAt === pathname
   const setOpen = (v: boolean) => setOpenAt(v ? pathname : null)
   const link = ({ isActive }: { isActive: boolean }) =>
-    cn('rounded-md px-3 py-2 text-sm font-medium transition-colors', isActive ? 'bg-accent-soft text-accent' : 'text-muted hover:text-ink')
+    cn('rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200', isActive ? 'bg-white/[0.08] text-ink' : 'text-muted hover:bg-white/[0.05] hover:text-ink')
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
-      <Container className="flex h-16 items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-paper/85 backdrop-blur-xl">
+      <Container className="flex h-[72px] items-center justify-between">
         <Brand />
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.025] p-1 md:flex">
           {site.nav.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={link}>{n.label}</NavLink>)}
         </nav>
-        <button className="grid size-11 place-items-center md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
+        <Link to="/products" className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs font-bold text-accent-ink transition-transform hover:-translate-y-0.5 md:inline-flex">
+          Explore products <ArrowUpRight className="size-4" aria-hidden />
+        </Link>
+        <button className="grid size-10 place-items-center rounded-full border border-white/10 text-ink md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>
       </Container>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-paper md:hidden">
-          <Container className="flex flex-col py-2">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-white/[0.07] bg-paper/95 md:hidden">
+          <Container className="flex flex-col gap-1 py-3">
             {site.nav.map((n) => <NavLink key={n.to} to={n.to} end={n.to === '/'} className={(s) => cn(link(s), 'py-3')}>{n.label}</NavLink>)}
+            <Link to="/products" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-accent px-4 py-3 text-center text-sm font-bold text-accent-ink">Explore products</Link>
           </Container>
         </nav>
       )}
