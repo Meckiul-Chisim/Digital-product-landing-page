@@ -54,7 +54,7 @@ export function PriceTag({ product }: { product: Product }) {
   return (
     <span className="inline-flex flex-wrap items-baseline gap-2">
       <span className="text-xl font-extrabold tracking-tight">{formatPrice(product.price, product.currency)}</span>
-      {d > 0 && <><span className="text-sm text-muted line-through'>{formatPrice(product.originalPrice!, product.currency)}</span><span className="rounded-full bg-accent-soft px-2 py-1 text-[10px] font-bold text-accent">{d}% off</span></>}
+      {d > 0 && <><span className="text-sm text-muted line-through">{formatPrice(product.originalPrice!, product.currency)}</span><span className="rounded-full bg-accent-soft px-2 py-1 text-[10px] font-bold text-accent">{d}% off</span></>}
     </span>
   )
 }
