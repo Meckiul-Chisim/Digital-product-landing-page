@@ -43,6 +43,12 @@ export default function Home() {
           </div>
 
           <div className="hero-art relative mx-auto flex w-full max-w-[590px] items-center justify-center py-8 lg:py-0">
+            <div className="book-atmosphere book-atmosphere-one" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=520&q=85" alt="" loading="lazy" />
+            </div>
+            <div className="book-atmosphere book-atmosphere-two" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=520&q=85" alt="" loading="lazy" />
+            </div>
             <div className="hero-orbit absolute aspect-square w-[96%] rounded-full border border-accent/[0.13]" />
             <div className="hero-orbit hero-orbit-inner absolute aspect-square w-[77%] rounded-full border border-dashed border-white/[0.11]" />
             <div className="absolute right-[7%] top-[8%] size-3 rounded-full bg-accent shadow-[0_0_30px_8px_rgba(118,214,161,.3)]" />
