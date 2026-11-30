@@ -1,8 +1,7 @@
 import type { Product } from '../types'
 
 // Individual product from the GAIN SMART bundle. Facts come from the finished PDF (29 pages).
-// price and paymentUrl are intentionally missing until confirmed: the page shows "Price to be announced"
-// and an unavailable Buy button. Add both fields to go live.
+// Price set by the owner (INR 99). paymentUrl is still missing: the Buy button shows "Unavailable" until it is added.
 const product: Product = {
   id: 'gain-smart-12-week-workbook',
   slug: 'gain-smart-12-week-workbook',
@@ -13,9 +12,10 @@ const product: Product = {
   badge: 'Printable PDF',
   shortDescription: 'A 29-page workbook with one page per week, habit and sleep trackers, a body-weight tracker and progress reviews.',
   description: ['A printable workbook that turns the 12-week system into one page per week: a training and nutrition focus, a habit challenge, a measurement and review questions.', 'It also includes a starting-point assessment, a goal-setting sheet, habit and sleep trackers and reviews at weeks 4, 8 and 12.'],
-  heroHeadline: 'Twelve weeks, one page at a time.',
-  heroSubheadline: 'A structured process for tracking habits, sleep and progress, not a promise of results.',
+  heroHeadline: 'Make your next 12 weeks more organised.',
+  heroSubheadline: 'A starting-point assessment, goal-setting, 12 weekly planning pages, habit and sleep trackers and body-weight tracking. A structured process, not a promise of results.',
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
+  price: 99,
   currency: 'INR',
   status: 'published',
   related: ['gain-smart', 'gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker'],

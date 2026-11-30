@@ -87,7 +87,7 @@ await ip.goto(BASE + '/products', { waitUntil: 'networkidle' })
 ok((await ip.locator('[data-testid=product-card]').count()) === 5, 'catalogue lists the bundle and 4 individual products')
 for (const slug of ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook']) {
   await ip.goto(`${BASE}/products/${slug}`, { waitUntil: 'networkidle' })
-  ok((await ip.locator('[data-testid=buy]:not(#related *)').count()) === 0 && (await ip.getByText('Currently unavailable').count()) >= 1 && (await ip.getByText('Price to be announced').count()) >= 1, `${slug}: price to be announced, buy unavailable, no fake link`)
+  ok((await ip.locator('[data-testid=buy]:not(#related *)').count()) === 0 && (await ip.getByText('Currently unavailable').count()) >= 1 && (slug === 'gain-smart-12-week-workbook' ? (await ip.getByText('₹99').count()) >= 1 : (await ip.getByText('Price to be announced').count()) >= 1), `${slug}: price to be announced, buy unavailable, no fake link`)
   ok((await ip.locator('#related [data-testid=product-card]').count()) === 4, `${slug}: links to 4 related products`)
   ok((await ip.title()).includes('GAIN SMART'), `${slug}: own page title`)
 }
