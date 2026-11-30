@@ -10,6 +10,8 @@ import ProductDetails from './pages/ProductDetails'
 import { About, Contact, LegalPage } from './pages/Info'
 import { legalDocs } from './data/legal'
 import NotFound from './pages/NotFound'
+import Shop from './pages/Shop'
+import FaqPage from './pages/Faq'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -31,6 +33,8 @@ export default function App() {
         <motion.main id="main" key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="min-h-[60vh]">
           <Routes location={location}>
             <Route path="/" element={<Home />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/faq" element={<FaqPage />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:slug" element={<ProductDetails />} />
             <Route path="/categories" element={<Categories />} />

@@ -1,20 +1,20 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Download, FileText, Layers, ShieldCheck, ListChecks, MousePointerClick } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { categoriesWithCounts } from '../lib/catalog'
 import { products } from '../data'
 import { staticPages } from '../data/pages'
 import { site } from '../config/site'
 import { useSeo } from '../hooks/useSeo'
-import { BuyButton, Container, PriceTag, ProductGrid, Reveal, SectionHeading } from '../components/ui'
+import { Container, ProductGrid, Reveal, SectionHeading } from '../components/ui'
 import { btn } from '../lib/cn'
-import { BookStackArt, HeroComposition, OpenBookArt, ProductVisual } from '../components/Book'
-import type { Product } from '../data/types'
+import { BookStackArt, HeroComposition, OpenBookArt } from '../components/Book'
 import { bookItems, bookTitles } from '../lib/books'
-import { CategoryIcon } from './Categories'
+import { isBundle } from '../lib/bundle'
+import { BundleOffer } from '../components/Bundle'
 
 function Hero() {
-  const lead = products.find((p) => p.featured) ?? products[0]
+  const bundle = products.find(isBundle)
+  const lead = bundle ?? products[0]
   // Books in the hero come from the catalogue: the lead product's parts, or the products themselves.
   const items = lead && bookTitles(lead).length >= 2
     ? bookItems(lead).map((b) => ({ title: b.title, label: lead.name, image: b.image?.src }))
@@ -24,37 +24,20 @@ function Hero() {
       <OpenBookArt className="pointer-events-none absolute -left-16 top-24 hidden w-[34rem] text-ink opacity-[.045] lg:block" />
       <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_1.1fr] lg:gap-8 lg:py-24">
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Digital guides, planners and templates</p>
-          <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">Made to be used, not just downloaded.</h1>
-          <p className="mt-5 max-w-lg text-lg text-muted">{site.description}</p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent">Digital fitness resources for beginners</p>
+          <h1 className="text-4xl font-extrabold leading-[1.05] sm:text-6xl">Eat Better.<br />Train Smarter.<br /><span className="text-accent">Build Stronger.</span></h1>
+          <p className="mt-5 max-w-lg text-lg text-muted">Practical, affordable and structured resources for beginners approaching muscle gain: a guide, a nutrition planner, a workout tracker and a 12-week workbook.</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/products" className={btn()}>Browse products <ArrowRight className="size-4" aria-hidden /></Link>
-            {lead && <Link to={`/products/${lead.slug}`} className={btn('ghost')}>See {lead.name}</Link>}
+            <Link to="/shop" className={btn()}>Shop GAIN SMART <ArrowRight className="size-4" aria-hidden /></Link>
+            {bundle && <Link to={`/products/${bundle.slug}`} className={btn('ghost')}>See the complete bundle</Link>}
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-            {['Digital download', 'No physical shipping', 'One-time payment'].map((t) => <li key={t} className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-accent" aria-hidden />{t}</li>)}
+            {['Buy products individually', 'Digital PDF downloads', 'No physical shipping'].map((t) => <li key={t} className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-accent" aria-hidden />{t}</li>)}
           </ul>
         </div>
         {items.length > 0 && <HeroComposition items={items} photos={site.heroPhotos} />}
       </Container>
     </section>
-  )
-}
-
-/** Larger layout used when the catalogue has a single featured product. */
-function FeatureCard({ product }: { product: Product }) {
-  return (
-    <article className="group grid overflow-hidden rounded-lg border border-line bg-surface md:grid-cols-2" data-testid="product-card" data-theme={product.theme}>
-      <ProductVisual product={product} large className="aspect-[4/3] rounded-none md:aspect-auto md:min-h-80" />
-      <div className="flex flex-col justify-center gap-3 p-6 sm:p-10">
-        <p className="text-xs capitalize text-muted">{product.category.replace(/-/g, ' ')}{product.badge ? ` · ${product.badge}` : ''}</p>
-        <h3 className="text-2xl font-extrabold sm:text-3xl"><Link to={`/products/${product.slug}`} className="hover:text-accent">{product.name}</Link></h3>
-        <p className="text-muted">{product.shortDescription}</p>
-        <ul className="my-1 space-y-1 text-sm">{product.contents.slice(0, 4).map((c) => <li key={c.title} className="flex gap-2"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden />{c.title}{c.detail && <span className="text-muted">· {c.detail.split(' · ')[0]}</span>}</li>)}</ul>
-        <PriceTag product={product} />
-        <div className="mt-2 flex flex-wrap gap-3"><div className="w-44"><BuyButton product={product} compact className="w-full" /></div><Link to={`/products/${product.slug}`} className={btn('ghost')}>View details</Link></div>
-      </div>
-    </article>
   )
 }
 
@@ -72,36 +55,28 @@ const steps = [
 
 export default function Home() {
   useSeo({ ...staticPages[0], title: site.name })
-  const featured = products.filter((p) => p.featured)
-  const shown = featured.length ? featured : products
+  const bundle = products.find(isBundle)
+  const single = products.filter((p) => !isBundle(p))
   return (
     <>
       <Hero />
-      {shown.length > 0 && (
+      {single.length > 0 && (
         <section className="py-16 sm:py-20"><Container>
           <div className="mb-8 flex items-end justify-between gap-4">
-            <SectionHeading eyebrow="Featured" title="Start here" />
-            <Link to="/products" className="mb-8 hidden shrink-0 text-sm font-semibold text-accent hover:underline sm:block">View all products</Link>
+            <SectionHeading eyebrow="The collection" title="Choose what you need" intro="Each product stands on its own. Read what is inside, then buy only what fits." />
+            <Link to="/shop" className="mb-8 hidden shrink-0 text-sm font-semibold text-accent hover:underline sm:block">Go to the shop</Link>
           </div>
-          <Reveal>{shown.length === 1 ? <FeatureCard product={shown[0]} /> : <ProductGrid items={shown} />}</Reveal>
+          <Reveal><ProductGrid items={single} /></Reveal>
         </Container></section>
       )}
-      <section className="border-y border-line bg-surface-2 py-16 sm:py-20"><Container>
-        <SectionHeading eyebrow="Browse" title="Find your category" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categoriesWithCounts().filter((c) => c.count > 0).map((c, i) => (
-            <Reveal key={c.slug}>
-              <Link to={`/categories/${c.slug}`} className="group flex h-full items-center gap-4 rounded-lg border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow)]">
-                <CategoryIcon name={c.icon} />
-                <div className="flex-1"><p className="font-bold">{c.name}</p><p className="text-sm text-muted">{c.count} product{c.count === 1 ? '' : 's'}</p></div>
-                <span className="text-xs tabular-nums text-muted">{String(i + 1).padStart(2, '0')}</span>
-                <ArrowRight className="size-4 text-muted transition group-hover:translate-x-1 group-hover:text-accent" aria-hidden />
-              </Link>
-            </Reveal>))}
-        </div>
-      </Container></section>
+      {bundle && (
+        <section className="border-y border-line bg-surface-2 py-16 sm:py-20"><Container>
+          <SectionHeading eyebrow="Complete bundle" title="Or get all four together" />
+          <Reveal><BundleOffer bundle={bundle} /></Reveal>
+        </Container></section>
+      )}
       <section className="py-16 sm:py-20"><Container>
-        <SectionHeading eyebrow="Why this store" title="Clear products, honest pages" />
+        <SectionHeading eyebrow="Why GAIN SMART" title="Clear products, honest pages" />
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {why.map((w) => (
             <Reveal key={w.title}><div className="border-t-2 border-accent pt-5">
@@ -125,9 +100,9 @@ export default function Home() {
         <div className="stage grain relative overflow-hidden rounded-lg border border-line px-6 py-14 sm:px-12">
           <BookStackArt className="pointer-events-none absolute -right-4 bottom-0 hidden w-64 text-ink opacity-[.08] sm:block" />
           <div className="relative max-w-xl">
-            <h2 className="text-3xl font-extrabold sm:text-4xl">Find something worth keeping.</h2>
-            <p className="mt-3 text-muted">Every product lists what is inside before you buy.</p>
-            <Link to="/products" className={`${btn()} mt-7`}>Browse all products <ArrowRight className="size-4" aria-hidden /></Link>
+            <h2 className="text-3xl font-extrabold sm:text-4xl">Start with a plan.</h2>
+            <p className="mt-3 text-muted">Educational resources for healthy adults. No promised results, just a clear structure to follow.</p>
+            <Link to="/shop" className={`${btn()} mt-7`}>Shop GAIN SMART <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
         </div>
       </Container></section>

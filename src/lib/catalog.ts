@@ -18,7 +18,7 @@ export function sortProducts(list: Product[], key: SortKey): Product[] {
     case 'newest': return l.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     case 'price-asc': return l.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))
     case 'price-desc': return l.sort((a, b) => (b.price ?? -1) - (a.price ?? -1))
-    default: return l.sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.createdAt.localeCompare(a.createdAt))
+    default: return l.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999) || Number(!!b.featured) - Number(!!a.featured) || b.createdAt.localeCompare(a.createdAt))
   }
 }
 export const categoriesWithCounts = () =>

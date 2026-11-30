@@ -6,7 +6,7 @@ let fail = 0
 const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fail++ }
 const b = await chromium.launch()
 
-const routes = ['/', '/products', '/categories', '/categories/fitness-nutrition', '/products/gain-smart', '/products/gain-smart-guide', '/products/gain-smart-nutrition-planner', '/products/gain-smart-workout-tracker', '/products/gain-smart-12-week-workbook', '/about', '/contact', '/privacy', '/terms', '/refund-policy', '/digital-delivery']
+const routes = ['/', '/shop', '/faq', '/products', '/categories', '/categories/fitness-nutrition', '/products/gain-smart', '/products/gain-smart-guide', '/products/gain-smart-nutrition-planner', '/products/gain-smart-workout-tracker', '/products/gain-smart-12-week-workbook', '/about', '/contact', '/privacy', '/terms', '/refund-policy', '/digital-delivery']
 for (const [name, vp] of [['mobile', { width: 375, height: 800 }], ['tablet', { width: 820, height: 1000 }], ['desktop', { width: 1366, height: 900 }]]) {
   const ctx = await b.newContext({ viewport: vp }); const page = await ctx.newPage()
   const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && !/ERR_TUNNEL|ERR_NAME_NOT_RESOLVED|ERR_INTERNET/.test(m.text()) && errors.push(m.text()))
@@ -51,8 +51,8 @@ await page.locator('select').first().selectOption('business-money')
 ok((await page.getByText('No products match').count()) === 1 || (await page.locator('[data-testid=product-card]').count()) >= 0, 'category filter works')
 // nav
 await page.goto(BASE + '/', { waitUntil: 'networkidle' })
-await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'All Products' }).click()
-ok(page.url().endsWith('/products'), 'header nav navigates')
+await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Shop' }).click()
+ok(page.url().endsWith('/shop'), 'header nav navigates')
 // mobile nav
 const m = await b.newContext({ viewport: { width: 375, height: 800 } }); const mp = await m.newPage()
 await mp.goto(BASE + '/', { waitUntil: 'networkidle' })
@@ -81,30 +81,41 @@ await sp.evaluate(() => scrollTo(0, 1200)); await sp.waitForTimeout(500)
 ok((await barTop()) < 800, 'sticky buy bar shows after scrolling past hero')
 await sctx.close()
 
-// individual products: listed, own pages, no invented price or checkout link
+// individual products: own pages, owner-set prices, no invented checkout link
 const ictx = await b.newContext({ viewport: { width: 1366, height: 800 } }); const ip = await ictx.newPage()
-await ip.goto(BASE + '/products', { waitUntil: 'networkidle' })
-ok((await ip.locator('[data-testid=product-card]').count()) === 5, 'catalogue lists the bundle and 4 individual products')
-for (const slug of ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook']) {
+const prices = { 'gain-smart-guide': '₹199', 'gain-smart-nutrition-planner': '₹149', 'gain-smart-workout-tracker': '₹79', 'gain-smart-12-week-workbook': '₹99' }
+for (const [slug, price] of Object.entries(prices)) {
   await ip.goto(`${BASE}/products/${slug}`, { waitUntil: 'networkidle' })
-  ok((await ip.locator('[data-testid=buy]:not(#related *)').count()) === 0 && (await ip.getByText('Currently unavailable').count()) >= 1 && (slug === 'gain-smart-12-week-workbook' ? (await ip.getByText('₹99').count()) >= 1 : (await ip.getByText('Price to be announced').count()) >= 1), `${slug}: price to be announced, buy unavailable, no fake link`)
-  ok((await ip.locator('#related [data-testid=product-card]').count()) === 4, `${slug}: links to 4 related products`)
+  ok((await ip.getByText(price).count()) >= 1, `${slug}: shows ${price}`)
+  ok((await ip.locator('[data-testid=buy]').count()) === 0 && (await ip.getByText('Currently unavailable').count()) >= 1, `${slug}: Buy unavailable until its checkout URL is added, no fake link`)
+  ok((await ip.locator('#related [data-testid=product-card]').count()) === 3, `${slug}: links to the 3 other products`)
+  ok((await ip.getByTestId('bundle-callout').count()) === 1, `${slug}: points to the complete bundle`)
   ok((await ip.title()).includes('GAIN SMART'), `${slug}: own page title`)
 }
-await ip.goto(BASE + '/products?sort=price-asc', { waitUntil: 'networkidle' })
-ok((await ip.locator('[data-testid=product-card]').first().innerText()).includes('GAIN SMART'), 'price sort puts priced product before unpriced ones')
+// shop: four individual cards, bundle separate with honest comparison
+await ip.goto(BASE + '/shop', { waitUntil: 'networkidle' })
+ok((await ip.locator('[data-testid=product-card]').count()) === 4, 'shop lists the four individual products as cards')
+const offer = await ip.getByTestId('bundle-offer').innerText()
+ok(offer.includes('₹526') && offer.includes('₹399') && offer.includes('₹127'), 'bundle comparison: ₹526 separately vs ₹399 bundle, ₹127 less')
+ok((await ip.getByTestId('bundle-offer').locator('[data-testid=buy]').getAttribute('href')) === 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment', 'bundle buy uses its own payment URL')
+await ip.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
+ok((await ip.getByTestId('bundle-offer').count()) === 1, 'bundle page compares individual vs bundle')
+await ip.goto(BASE + '/faq', { waitUntil: 'networkidle' })
+ok((await ip.locator('details').count()) >= 10 && (await ip.locator('script[type="application/ld+json"]').count()) === 1, 'FAQ page with FAQPage structured data')
+await ip.goto(BASE + '/products', { waitUntil: 'networkidle' })
+ok((await ip.locator('[data-testid=product-card]').count()) === 5, 'search page still lists all 5 products')
 await ictx.close()
 
 // theme: toggle, persist across reload, dark applies before paint
 const tctx = await b.newContext({ viewport: { width: 1366, height: 800 }, colorScheme: 'light' }); const tp = await tctx.newPage()
 await tp.goto(BASE + '/', { waitUntil: 'networkidle' })
-ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'light', 'follows system light by default')
-await tp.getByRole('button', { name: 'Switch to dark mode' }).click()
-ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'dark', 'toggle switches to dark')
-await tp.reload({ waitUntil: 'networkidle' })
-ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'dark' && (await tp.evaluate(() => localStorage.getItem('theme-mode'))) === 'dark', 'dark choice persists after reload')
+ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'dark', 'dark-first: dark by default even when the system is light')
 const bg = await tp.evaluate(() => getComputedStyle(document.body).backgroundColor)
-ok(bg === 'rgb(18, 22, 20)', `dark background is charcoal (${bg})`)
+ok(bg === 'rgb(13, 15, 14)', `dark background is near-black (${bg})`)
+await tp.getByRole('button', { name: 'Switch to light mode' }).click()
+ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'light', 'toggle switches to light')
+await tp.reload({ waitUntil: 'networkidle' })
+ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'light' && (await tp.evaluate(() => localStorage.getItem('theme-mode'))) === 'light', 'light choice persists after reload')
 ok((await tp.getByTestId('hero-visual').locator('.book').count()) === 4, 'hero shows 4 books from catalogue data')
 await tctx.close()
 
@@ -112,7 +123,7 @@ if (EXTRA) {
   await page.goto(`${BASE}/products/${EXTRA}`, { waitUntil: 'networkidle' })
   ok((await page.locator('[data-testid=buy]').count()) === 0 && (await page.getByText('Currently unavailable').count()) >= 1, 'missing paymentUrl shows unavailable, no buy link')
   await page.goto(BASE + '/products', { waitUntil: 'networkidle' })
-  ok((await page.locator('[data-testid=product-card]').count()) === 2, 'new product auto-appears in catalogue')
+  ok((await page.locator('[data-testid=product-card]').count()) === 6, 'new product auto-appears in catalogue')
   await page.goto(BASE + '/categories/business-money', { waitUntil: 'networkidle' })
   ok((await page.locator('[data-testid=product-card]').count()) === 1, 'new product auto-appears in its category')
   await page.goto(BASE + '/products?q=zebra', { waitUntil: 'networkidle' })

@@ -19,7 +19,7 @@ export function productMeta(p: Product): Meta {
     },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-      { '@type': 'ListItem', position: 2, name: 'All Products', item: abs('/products') },
+      { '@type': 'ListItem', position: 2, name: 'Shop', item: abs('/shop') },
       { '@type': 'ListItem', position: 3, name: p.name, item: url } ] },
   ]
   if (p.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })

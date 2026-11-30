@@ -65,6 +65,8 @@ if (base) {
 const hits = new Set<string>()
 const scan = (v: unknown) => { const s = JSON.stringify(v); for (const m of s.match(/\[\[[^\]]+\]\]/g) ?? []) hits.add(m) }
 scan(site); scan(legalDocs); scan(products)
+const noPay = (products as Product[]).filter((p) => !p.paymentUrl).map((p) => p.slug)
+if (noPay.length) console.warn(`! ${noPay.length} published product(s) have no paymentUrl (Buy shows Unavailable): ${noPay.join(', ')}`)
 console.log(`Prerendered ${routes.length} routes${base ? ', sitemap written' : ''}.`)
 if (hits.size) console.warn(`! ${hits.size} placeholder(s) still in content (fill before launch): ${[...hits].join(', ')}`)
 await vite.close()

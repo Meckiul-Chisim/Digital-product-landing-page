@@ -30,7 +30,14 @@ export interface Product {
   paymentNote?: string
   /** Slugs of other products to suggest on this page (e.g. the bundle and its parts). */
   related?: string[]
+  /** Set on a bundle: slugs of the products it contains. Parts find their bundle automatically. */
+  bundleIncludes?: string[]
   featured?: boolean
+  /** Display order within lists (lower first). Products without one follow, newest first. */
+  sortOrder?: number
+  /** Text for the drawn book cover when the product has no cover image. Defaults to name. */
+  coverTitle?: string
+  coverSubtitle?: string
   status: PublicationStatus
   contents: { title: string; description: string; detail?: string; image?: ImageAsset }[]
   benefits: { title: string; description: string }[]

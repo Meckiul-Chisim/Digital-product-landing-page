@@ -17,8 +17,11 @@ const product: Product = {
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
   price: 99,
   currency: 'INR',
+  // paymentUrl: 'https://peerseek.io/...',  // TODO: add checkout URL
+  featured: true,
+  sortOrder: 4,
   status: 'published',
-  related: ['gain-smart', 'gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker'],
+  related: ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker'],
   cover: { src: '/products/gain-smart-12-week-workbook/cover.webp', alt: 'GAIN SMART 12-Week Progress Workbook cover', width: 720, height: 1019 },
   contents: [
     { title: 'Start here, assessment and goals', description: 'How to use the workbook, a starting-point assessment and a goal-setting sheet.', detail: 'pp. 3-5' },

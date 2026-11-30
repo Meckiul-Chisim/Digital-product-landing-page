@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, Download } from 'lucide-react'
+import { Menu, X, Dumbbell } from 'lucide-react'
 import { site } from '../config/site'
 import { Container } from './ui'
 import ThemeToggle from './ThemeToggle'
@@ -8,7 +8,7 @@ import { cn } from '../lib/cn'
 
 export const Brand = () => (
   <Link to="/" className="flex items-center gap-2 font-display font-extrabold">
-    <span className="grid size-7 place-items-center rounded-md bg-accent text-accent-ink"><Download className="size-4" aria-hidden /></span>
+    <span className="grid size-7 place-items-center rounded-md bg-accent text-accent-ink"><Dumbbell className="size-4" aria-hidden /></span>
     {site.name}
   </Link>
 )

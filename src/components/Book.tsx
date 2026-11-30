@@ -4,8 +4,8 @@ import type { Product } from '../data/types'
 import { cn } from '../lib/cn'
 import { bookItems } from '../lib/books'
 
-type Tone = 'accent' | 'ink' | 'paper' | 'sage'
-const tones: Tone[] = ['accent', 'ink', 'paper', 'sage']
+type Tone = 'brand' | 'accent' | 'ink' | 'paper' | 'sage'
+const tones: Tone[] = ['brand', 'ink', 'paper', 'sage']
 
 interface BookProps { title: string; label?: string; foot?: string; tone?: Tone; image?: string; className?: string; style?: CSSProperties }
 
@@ -46,12 +46,12 @@ export function ProductVisual({ product, className, large }: { product: Product;
             <Book title={titles[2]} label={label} tone="paper" image={items[2].image?.src} />
           </div>
           <div className="fan-item w-[34%]" style={{ left: '33%', top: '9%', ['--r' as string]: '0deg' }}>
-            <Book title={large ? titles[0] : product.name} label={label} foot={product.badge} tone="accent" />
+            <Book title={large ? titles[0] : product.name} label={label} foot={product.badge} tone="brand" />
           </div>
         </>
       ) : (
         <div className="fan-item w-[36%]" style={{ left: '32%', top: '9%', ['--r' as string]: '-3deg', ['--hr' as string]: '3deg' }}>
-          <Book title={product.name} label={label} foot={product.badge} tone="accent" />
+          <Book title={product.coverTitle ?? product.name} label={label} foot={product.coverSubtitle ?? product.badge} tone="brand" />
         </div>
       )}
     </div>

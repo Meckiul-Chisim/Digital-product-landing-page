@@ -16,13 +16,11 @@ const product: Product = {
   heroHeadline: 'Build your routine. Gain with a plan.',
   heroSubheadline: 'A practical, affordable starting point for adults who want to understand nutrition, organise their workouts and track their progress.',
   price: 399,
-  originalPrice: 449,
   currency: 'INR',
   // Direct payment page (Buy goes straight to checkout). Confirm the live price before launch.
   paymentUrl: 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment',
   paymentNote: 'Checkout and delivery are handled by Peerseek.',
-  related: ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook'],
-  featured: true,
+  bundleIncludes: ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook'],
   status: 'published',
   contents: [
     { title: "Beginner's Guide to Affordable Muscle Gain", description: 'Fundamentals, budget-friendly food choices, illustrative meal plans and a structured 12-week approach.', detail: '103 pages' },

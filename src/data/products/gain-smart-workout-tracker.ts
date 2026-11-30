@@ -1,8 +1,8 @@
 import type { Product } from '../types'
 
 // Individual product from the GAIN SMART bundle. Facts come from the finished PDF (32 pages).
-// price and paymentUrl are intentionally missing until confirmed: the page shows "Price to be announced"
-// and an unavailable Buy button. Add both fields to go live.
+// Price set by the owner. paymentUrl is a configuration placeholder: add this product's own Peerseek checkout URL.
+// Until then the Buy button shows "Unavailable" (no link is invented).
 const product: Product = {
   id: 'gain-smart-workout-tracker',
   slug: 'gain-smart-workout-tracker',
@@ -16,9 +16,13 @@ const product: Product = {
   heroHeadline: 'Write down what you lifted. Progress from there.',
   heroSubheadline: 'Twelve weekly logs for each of two beginner programs, plus a body-weight tracker and progression pages.',
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
+  price: 79,
   currency: 'INR',
+  // paymentUrl: 'https://peerseek.io/...',  // TODO: add checkout URL
+  featured: true,
+  sortOrder: 3,
   status: 'published',
-  related: ['gain-smart', 'gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-12-week-workbook'],
+  related: ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-12-week-workbook'],
   cover: { src: '/products/gain-smart-workout-tracker/cover.webp', alt: 'GAIN SMART Workout Tracker cover', width: 720, height: 1019 },
   contents: [
     { title: 'Start here', description: 'How to use the tracker, which program to choose, rules for both programs and a short guide to progression.', detail: 'pp. 3-4' },

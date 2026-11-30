@@ -7,17 +7,17 @@
    Each mode is tuned separately (not an inversion). Product themes (data-theme) re-tint the accent only. */
 :root {
   color-scheme: light;
-  --paper: #faf8f3; --surface: #ffffff; --surface-2: #f2efe6; --ink: #1e2421; --muted: #5c6560; --line: #e3dfd3;
-  --accent: #1f5f47; --accent-ink: #ffffff; --accent-soft: #e6efe9; --sage: #8aa393;
-  --shadow: 0 1px 2px rgb(30 36 33 / .06), 0 8px 24px -12px rgb(30 36 33 / .18);
-  --grain-opacity: .35; --grain-blend: multiply;
+  --paper: #f6f6f0; --surface: #ffffff; --surface-2: #eeeee5; --ink: #161a15; --muted: #586056; --line: #deded2;
+  --accent: #3f5f0f; --accent-ink: #ffffff; --accent-soft: #edf3da; --sage: #8aa05a;
+  --shadow: 0 1px 2px rgb(22 26 21 / .06), 0 8px 24px -12px rgb(22 26 21 / .2);
+  --grain-opacity: .3; --grain-blend: multiply;
 }
 :root[data-mode='dark'] {
   color-scheme: dark;
-  --paper: #121614; --surface: #1a201d; --surface-2: #161b19; --ink: #ecefe9; --muted: #9ba59e; --line: #28302c;
-  --accent: #5fb98f; --accent-ink: #0d1411; --accent-soft: #1b2a23; --sage: #6f8a7b;
-  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -14px rgb(0 0 0 / .7);
-  --grain-opacity: .22; --grain-blend: screen;
+  --paper: #0d0f0e; --surface: #151816; --surface-2: #111413; --ink: #f3f5ef; --muted: #a2aaa3; --line: #252a27;
+  --accent: #b9e05a; --accent-ink: #11160a; --accent-soft: #1a2210; --sage: #7f9a5a;
+  --shadow: 0 1px 2px rgb(0 0 0 / .5), 0 14px 32px -14px rgb(0 0 0 / .8);
+  --grain-opacity: .2; --grain-blend: screen;
 }
 [data-theme='business'] { --accent: #2f4a5f; --accent-soft: #e4ebf0; --sage: #8c9eab; }
 [data-theme='productivity'] { --accent: #6b5a2e; --accent-soft: #efeadb; --sage: #a89a6e; }
@@ -52,6 +52,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wra
   background: var(--bk-bg); color: var(--bk-ink); border-radius: 2px 5px 5px 2px;
   box-shadow: 0 22px 32px -16px rgb(10 20 15 / .5), 0 4px 10px -3px rgb(10 20 15 / .25);
 }
+.book[data-tone='brand'] { --bk-bg: #143b32; --bk-ink: #f4f1e6; }
 .book[data-tone='ink'] { --bk-bg: #222a26; --bk-ink: #efeadb; }
 .book[data-tone='paper'] { --bk-bg: #ece6d3; --bk-ink: #1e2421; }
 .book[data-tone='sage'] { --bk-bg: #8aa393; --bk-ink: #13201a; }
@@ -61,7 +62,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wra
 .book-face { position: absolute; inset: 6% 8% 6% 12%; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding: 9%; }
 .book-label { font-size: 5.2cqw; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; opacity: .8; }
 .book-title { font-family: var(--font-display); font-weight: 800; font-size: 11.5cqw; line-height: 1.08; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.book-foot { font-size: 5cqw; opacity: .75; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding-top: 5%; }
+.book-foot { font-size: 5cqw; line-height: 1.3; opacity: .75; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding-top: 5%; }
 .book-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 
 /* Fan of books on cards; spreads slightly on hover/focus */

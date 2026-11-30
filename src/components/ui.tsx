@@ -83,7 +83,7 @@ export function ProductCard({ product }: { product: Product }) {
 }
 
 export const ProductGrid = ({ items }: { items: Product[] }) => (
-  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+  <div className={cn('grid gap-6 sm:grid-cols-2', items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
 )
 
 export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {

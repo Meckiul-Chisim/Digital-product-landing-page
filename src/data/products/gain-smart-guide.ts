@@ -1,8 +1,8 @@
 import type { Product } from '../types'
 
 // Individual product: the GAIN SMART guide on its own. Facts come from the finished 103-page guide.
-// price and paymentUrl are intentionally missing until confirmed: the page then shows "Price to be announced"
-// and an unavailable Buy button. Add both fields to go live.
+// Price set by the owner. paymentUrl is a configuration placeholder: add this product's own Peerseek checkout URL.
+// Until then the Buy button shows "Unavailable" (no link is invented).
 const product: Product = {
   id: 'gain-smart-guide',
   slug: 'gain-smart-guide',
@@ -11,6 +11,8 @@ const product: Product = {
   type: 'ebook',
   theme: 'fitness',
   badge: 'Guide',
+  coverTitle: 'GAIN SMART',
+  coverSubtitle: "The Beginner's Guide to Affordable Muscle Gain",
   shortDescription: 'A 103-page beginner guide to nutrition, training, recovery and a structured 12-week system.',
   description: [
     'A 103-page guide for healthy adults who are new to strength training and want to understand how muscle gain works, how to eat for it on a budget, and how to train with a simple plan.',
@@ -19,9 +21,13 @@ const product: Product = {
   heroHeadline: 'Understand it. Plan it. Do it for 12 weeks.',
   heroSubheadline: 'The full GAIN SMART guide: fundamentals, affordable Indian food choices, beginner training and a 12-week system.',
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
+  price: 199,
   currency: 'INR',
+  // paymentUrl: 'https://peerseek.io/...',  // TODO: add checkout URL
+  featured: true,
+  sortOrder: 1,
   status: 'published',
-  related: ['gain-smart', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook'],
+  related: ['gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook'],
   contents: [
     { title: 'Part 1: Understanding Muscle Growth', description: 'Why building muscle can feel difficult, understanding your starting point, and how muscle growth actually works.', detail: 'Chapters 1-3 · pp. 8-19' },
     { title: 'Part 2: Nutrition for Affordable Muscle Gain', description: 'Calories explained simply, protein, affordable Indian foods, building a daily meal plan and common nutrition mistakes.', detail: 'Chapters 4-8 · pp. 20-41' },

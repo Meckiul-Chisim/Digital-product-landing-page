@@ -1,8 +1,8 @@
 import type { Product } from '../types'
 
 // Individual product from the GAIN SMART bundle. Facts come from the finished PDF (47 pages).
-// price and paymentUrl are intentionally missing until confirmed: the page shows "Price to be announced"
-// and an unavailable Buy button. Add both fields to go live.
+// Price set by the owner. paymentUrl is a configuration placeholder: add this product's own Peerseek checkout URL.
+// Until then the Buy button shows "Unavailable" (no link is invented).
 const product: Product = {
   id: 'gain-smart-nutrition-planner',
   slug: 'gain-smart-nutrition-planner',
@@ -16,9 +16,13 @@ const product: Product = {
   heroHeadline: 'Plan what you eat, then track it.',
   heroSubheadline: 'Calorie and protein planning, meal planners and grocery lists in one 47-page PDF.',
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
+  price: 149,
   currency: 'INR',
+  // paymentUrl: 'https://peerseek.io/...',  // TODO: add checkout URL
+  featured: true,
+  sortOrder: 2,
   status: 'published',
-  related: ['gain-smart', 'gain-smart-guide', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook'],
+  related: ['gain-smart-guide', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook'],
   cover: { src: '/products/gain-smart-nutrition-planner/cover.webp', alt: 'GAIN SMART Nutrition Planner cover', width: 720, height: 1019 },
   contents: [
     { title: 'Calorie and protein estimate', description: 'A worksheet that estimates resting needs, finds maintenance by tracking for two weeks, and sets a modest starting surplus and a protein range.', detail: 'Planner 1 · p. 4' },

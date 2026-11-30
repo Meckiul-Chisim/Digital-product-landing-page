@@ -26,7 +26,7 @@ const seen = new Set<string>()
 export const products: Product[] = all
   .filter((p) => p.status === 'published')
   .filter((p) => (seen.has(p.slug) ? (console.warn(`[catalogue] duplicate slug ${p.slug}`), false) : (seen.add(p.slug), true)))
-  .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999) || b.createdAt.localeCompare(a.createdAt))
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug)
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug)
