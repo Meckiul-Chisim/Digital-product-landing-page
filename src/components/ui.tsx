@@ -7,6 +7,7 @@ import { btn, cn } from '../lib/cn'
 import { site } from '../config/site'
 import { getPurchaseState } from '../lib/payment'
 import { discountPercent, formatPrice } from '../lib/format'
+import { ProductVisual } from './Book'
 
 export const Container = ({ children, className }: { children: ReactNode; className?: string }) => (
   <div className={cn('mx-auto w-full max-w-6xl px-4 sm:px-6', className)}>{children}</div>
@@ -32,19 +33,19 @@ export function Text({ children }: { children: string }) {
   return <>{children.split(/(\[\[[^\]]+\]\])/g).map((part, i) => (part.startsWith('[[') ? <mark key={i} className="placeholder">{part}</mark> : part))}</>
 }
 
-export function BuyButton({ product, className }: { product: Product; className?: string }) {
+export function BuyButton({ product, className, compact }: { product: Product; className?: string; compact?: boolean }) {
   const s = getPurchaseState(product)
   if (!s.available)
     return (
       <div className={className}>
         <button disabled className={cn(btn('ghost'), 'w-full cursor-not-allowed opacity-70')}>Currently unavailable</button>
-        <p className="mt-2 text-xs text-muted">{s.reason}</p>
+        {!compact && <p className="mt-2 text-xs text-muted">{s.reason}</p>}
       </div>
     )
   return (
     <a href={s.url} className={cn(btn(), className)} data-testid="buy"
       {...(site.checkoutOpensInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : { rel: 'noopener' })}>
-      Buy now · {formatPrice(product.price, product.currency)}
+      {compact ? 'Buy now' : `Buy now · ${formatPrice(product.price, product.currency)}`}
     </a>
   )
 }
@@ -59,33 +60,25 @@ export function PriceTag({ product }: { product: Product }) {
   )
 }
 
-/** Typographic cover, used when a product has no image. Keeps every product looking intentional. */
-export function Cover({ product, className }: { product: Product; className?: string }) {
-  if (product.cover)
-    return <img src={product.cover.src} alt={product.cover.alt} loading="lazy" decoding="async" width={product.cover.width} height={product.cover.height} className={cn('h-full w-full object-cover', className)} />
-  return (
-    <div data-theme={product.theme} role="img" aria-label={`${product.name} cover`}
-      className={cn('flex h-full w-full flex-col justify-between bg-accent p-5 text-accent-ink', className)}>
-      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-80">{product.type.replace('-', ' ')}</span>
-      <span className="font-display text-2xl font-extrabold leading-tight tracking-tight">{product.name}</span>
-    </div>
-  )
-}
-
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Link to={`/products/${product.slug}`} className="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition-shadow hover:shadow-md" data-testid="product-card">
-      <div className="aspect-[4/3] overflow-hidden"><Cover product={product} /></div>
+    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow)] focus-within:shadow-[var(--shadow)]" data-testid="product-card" data-theme={product.theme}>
+      <ProductVisual product={product} className="rounded-none border-b border-line" />
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-center gap-2 text-xs text-muted">
-          <span>{product.category.replace(/-/g, ' ')}</span>
+          <span className="capitalize">{product.category.replace(/-/g, ' ')}</span>
           {product.badge && <span className="rounded bg-accent-soft px-1.5 py-0.5 font-medium text-accent">{product.badge}</span>}
         </div>
-        <h3 className="text-lg font-bold group-hover:text-accent">{product.name}</h3>
+        <h3 className="text-lg font-bold">
+          <Link to={`/products/${product.slug}`} className="after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{product.name}</Link>
+        </h3>
         <p className="text-sm text-muted">{product.shortDescription}</p>
-        <div className="mt-auto pt-3"><PriceTag product={product} /></div>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          <PriceTag product={product} />
+          <div className="relative z-10 w-28"><BuyButton product={product} compact className="w-full" /></div>
+        </div>
       </div>
-    </Link>
+    </article>
   )
 }
 

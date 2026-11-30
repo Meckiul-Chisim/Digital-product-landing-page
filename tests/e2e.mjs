@@ -62,6 +62,19 @@ await mp.waitForURL('**/about')
 await mp.getByLabel('Open menu').waitFor({ timeout: 3000 }).catch(() => {})
 ok((await mp.locator('#mobile-nav').count()) === 0, 'mobile menu opens, navigates, closes')
 
+// theme: toggle, persist across reload, dark applies before paint
+const tctx = await b.newContext({ viewport: { width: 1366, height: 800 }, colorScheme: 'light' }); const tp = await tctx.newPage()
+await tp.goto(BASE + '/', { waitUntil: 'networkidle' })
+ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'light', 'follows system light by default')
+await tp.getByRole('button', { name: 'Switch to dark mode' }).click()
+ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'dark', 'toggle switches to dark')
+await tp.reload({ waitUntil: 'networkidle' })
+ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'dark' && (await tp.evaluate(() => localStorage.getItem('theme-mode'))) === 'dark', 'dark choice persists after reload')
+const bg = await tp.evaluate(() => getComputedStyle(document.body).backgroundColor)
+ok(bg === 'rgb(18, 22, 20)', `dark background is charcoal (${bg})`)
+ok((await tp.getByTestId('hero-visual').locator('.book').count()) === 4, 'hero shows 4 books from catalogue data')
+await tctx.close()
+
 if (EXTRA) {
   await page.goto(`${BASE}/products/${EXTRA}`, { waitUntil: 'networkidle' })
   ok((await page.locator('[data-testid=buy]').count()) === 0 && (await page.getByText('Currently unavailable').count()) >= 1, 'missing paymentUrl shows unavailable, no buy link')

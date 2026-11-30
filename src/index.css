@@ -2,22 +2,74 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/manrope';
 
+/* ---------- Design tokens ----------
+   Light: warm off-white, sage/emerald accent. Dark: deep charcoal, restrained emerald.
+   Each mode is tuned separately (not an inversion). Product themes (data-theme) re-tint the accent only. */
 :root {
-  --paper: #faf8f3; --surface: #ffffff; --ink: #1e2421; --muted: #5c6560; --line: #e3dfd3;
+  color-scheme: light;
+  --paper: #faf8f3; --surface: #ffffff; --surface-2: #f2efe6; --ink: #1e2421; --muted: #5c6560; --line: #e3dfd3;
   --accent: #1f5f47; --accent-ink: #ffffff; --accent-soft: #e6efe9; --sage: #8aa393;
+  --shadow: 0 1px 2px rgb(30 36 33 / .06), 0 8px 24px -12px rgb(30 36 33 / .18);
+  --grain-opacity: .35; --grain-blend: multiply;
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --paper: #121614; --surface: #1a201d; --surface-2: #161b19; --ink: #ecefe9; --muted: #9ba59e; --line: #28302c;
+  --accent: #5fb98f; --accent-ink: #0d1411; --accent-soft: #1b2a23; --sage: #6f8a7b;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 28px -14px rgb(0 0 0 / .7);
+  --grain-opacity: .22; --grain-blend: screen;
 }
 [data-theme='business'] { --accent: #2f4a5f; --accent-soft: #e4ebf0; --sage: #8c9eab; }
 [data-theme='productivity'] { --accent: #6b5a2e; --accent-soft: #efeadb; --sage: #a89a6e; }
+[data-mode='dark'] [data-theme='business'] { --accent: #7fb0d1; --accent-soft: #1a2631; --sage: #5f7a8c; }
+[data-mode='dark'] [data-theme='productivity'] { --accent: #d1b36a; --accent-soft: #2a2518; --sage: #8d7f55; }
 
 @theme inline {
-  --color-paper: var(--paper); --color-surface: var(--surface); --color-ink: var(--ink); --color-muted: var(--muted);
-  --color-line: var(--line); --color-accent: var(--accent); --color-accent-ink: var(--accent-ink);
+  --color-paper: var(--paper); --color-surface: var(--surface); --color-surface-2: var(--surface-2); --color-ink: var(--ink);
+  --color-muted: var(--muted); --color-line: var(--line); --color-accent: var(--accent); --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft); --color-sage: var(--sage);
   --font-sans: 'Inter Variable', system-ui, sans-serif; --font-display: 'Manrope Variable', 'Inter Variable', sans-serif;
 }
+
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; overflow-x: clip; }
-body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background-color .25s, color .25s; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .placeholder { background: #fff3b0; color: #5a4a00; padding: 0 .25em; border-radius: 3px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Paper grain: one tiny static SVG, no animation ---------- */
+.grain::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.stage { position: relative; isolation: isolate; background: var(--accent-soft); overflow: hidden; }
+
+/* ---------- Book mockup ----------
+   Pure CSS book cover: spine shading, page edge, soft shadow. Text scales with the book (container units). */
+.book {
+  --bk-bg: var(--accent); --bk-ink: var(--accent-ink);
+  position: relative; aspect-ratio: 3 / 4; width: 100%; container-type: inline-size;
+  background: var(--bk-bg); color: var(--bk-ink); border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 22px 32px -16px rgb(10 20 15 / .5), 0 4px 10px -3px rgb(10 20 15 / .25);
+}
+.book[data-tone='ink'] { --bk-bg: #222a26; --bk-ink: #efeadb; }
+.book[data-tone='paper'] { --bk-bg: #ece6d3; --bk-ink: #1e2421; }
+.book[data-tone='sage'] { --bk-bg: #8aa393; --bk-ink: #13201a; }
+:root[data-mode='dark'] .book[data-tone='ink'] { --bk-bg: #2f3935; }
+.book::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 6%; border-radius: 2px 0 0 2px; background: linear-gradient(90deg, rgb(0 0 0 / .28), rgb(0 0 0 / .05) 75%, transparent); }
+.book::after { content: ''; position: absolute; top: 1.5%; bottom: 1.5%; right: -2.4%; width: 2.4%; border-radius: 0 2px 2px 0; background: repeating-linear-gradient(0deg, #e8e2d2 0 1px, #cfc8b4 1px 2px); }
+.book-face { position: absolute; inset: 6% 8% 6% 12%; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding: 9%; }
+.book-label { font-size: 5.2cqw; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; opacity: .8; }
+.book-title { font-family: var(--font-display); font-weight: 800; font-size: 11.5cqw; line-height: 1.08; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.book-foot { font-size: 5cqw; opacity: .75; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding-top: 5%; }
+.book-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* Fan of books on cards; spreads slightly on hover/focus */
+.fan-item { position: absolute; transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--r, 0deg)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.group:hover .fan-item, .group:focus-within .fan-item { transform: translate(calc(var(--tx, 0px) + var(--hx, 0px)), calc(var(--ty, 0px) - 2%)) rotate(calc(var(--r, 0deg) + var(--hr, 0deg))); }
+
+/* Gentle float, only for people who have not asked for reduced motion */
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-9px) rotate(calc(var(--r, 0deg) + .7deg)); } }
+.float { transform: rotate(var(--r, 0deg)); }
+@media (prefers-reduced-motion: no-preference) { .float { animation: float var(--dur, 9s) ease-in-out var(--delay, 0s) infinite; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fan-item { transition: none; } }

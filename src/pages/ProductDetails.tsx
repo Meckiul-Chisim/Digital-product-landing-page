@@ -3,7 +3,8 @@ import { getProduct, getCategory } from '../data'
 import { productTypes } from '../data/productTypes'
 import { productMeta } from '../lib/seo'
 import { useSeo } from '../hooks/useSeo'
-import { BuyButton, Breadcrumbs, Container, Cover, PriceTag } from '../components/ui'
+import { BuyButton, Breadcrumbs, Container, PriceTag } from '../components/ui'
+import { ProductVisual } from '../components/Book'
 import ProductSections from '../components/ProductSections'
 import NotFound from './NotFound'
 
@@ -27,7 +28,7 @@ export default function ProductDetails() {
             <div className="mt-5 max-w-xs"><BuyButton product={product} className="w-full" /></div>
             {product.paymentNote && <p className="mt-3 text-xs text-muted">{product.paymentNote}</p>}
           </div>
-          <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line"><Cover product={product} className="text-3xl" /></div>
+          <ProductVisual product={product} large className="rounded-lg border border-line" />
         </div>
       </Container>
       <ProductSections product={product} />
