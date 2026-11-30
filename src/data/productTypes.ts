@@ -15,8 +15,8 @@ export const productTypes: Record<ProductTypeId, TypeConfig> = {
   },
   ebook: {
     label: 'E-book', theme: 'productivity',
-    sections: ['overview', 'benefits', 'contents', 'previews', 'audience', 'delivery', 'faq'],
-    headings: { contents: { title: 'Table of contents' }, benefits: { title: 'What you will learn' } },
+    sections: ['overview', 'previews', 'benefits', 'contents', 'audience', 'delivery', 'faq'],
+    headings: { previews: { title: 'Look inside', intro: 'Pages from the actual file.' }, contents: { title: 'Table of contents' }, benefits: { title: 'What you will learn' } },
   },
   'template-pack': {
     label: 'Template pack', theme: 'business',
@@ -30,8 +30,8 @@ export const productTypes: Record<ProductTypeId, TypeConfig> = {
   },
   resource: {
     label: 'Resource', theme: 'productivity',
-    sections: ['overview', 'features', 'contents', 'benefits', 'delivery', 'faq'],
-    headings: {},
+    sections: ['overview', 'previews', 'contents', 'features', 'benefits', 'audience', 'delivery', 'faq'],
+    headings: { previews: { title: 'Look inside', intro: 'Pages from the actual file.' }, contents: { title: "What's inside" }, features: { title: 'Highlights' } },
   },
 }
 

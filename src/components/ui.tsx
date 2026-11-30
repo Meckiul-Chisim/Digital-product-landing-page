@@ -38,14 +38,14 @@ export function BuyButton({ product, className, compact }: { product: Product; c
   if (!s.available)
     return (
       <div className={className}>
-        <button disabled className={cn(btn('ghost'), 'w-full cursor-not-allowed opacity-70')}>Currently unavailable</button>
+        <button disabled className={cn(btn('ghost'), 'w-full cursor-not-allowed opacity-70')}>{compact ? 'Unavailable' : 'Currently unavailable'}</button>
         {!compact && <p className="mt-2 text-xs text-muted">{s.reason}</p>}
       </div>
     )
   return (
     <a href={s.url} className={cn(btn(), className)} data-testid="buy"
       {...(site.checkoutOpensInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : { rel: 'noopener' })}>
-      {compact ? 'Buy now' : `Buy now · ${formatPrice(product.price, product.currency)}`}
+      {compact || product.price === undefined ? 'Buy now' : `Buy now · ${formatPrice(product.price, product.currency)}`}
     </a>
   )
 }
@@ -54,7 +54,7 @@ export function PriceTag({ product }: { product: Product }) {
   const d = discountPercent(product)
   return (
     <span className="inline-flex items-baseline gap-2">
-      <span className="text-lg font-bold">{formatPrice(product.price, product.currency)}</span>
+      {product.price === undefined ? <span className="text-sm font-semibold text-muted">Price to be announced</span> : <span className="text-lg font-bold">{formatPrice(product.price, product.currency)}</span>}
       {d > 0 && <span className="text-sm text-muted line-through">{formatPrice(product.originalPrice!, product.currency)}</span>}
     </span>
   )

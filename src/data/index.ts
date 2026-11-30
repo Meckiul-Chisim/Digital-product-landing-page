@@ -8,7 +8,8 @@ export function validateProduct(p: Product): string[] {
   const errs: string[] = []
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) errs.push('slug must be lowercase-hyphenated')
   if (!categories.some((c) => c.slug === p.category)) errs.push(`unknown category "${p.category}"`)
-  if (!(p.price >= 0)) errs.push('price must be a number')
+  if (p.price !== undefined && !(p.price >= 0)) errs.push('price must be a number')
+  if (p.status === 'published' && p.price === undefined) errs.push('published without a price: the page will show "Price to be announced"')
   if (p.seo.description.length > 170) errs.push('seo.description is over 170 characters')
   if (p.paymentUrl && !/^https:\/\//.test(p.paymentUrl)) errs.push('paymentUrl must start with https://')
   return errs

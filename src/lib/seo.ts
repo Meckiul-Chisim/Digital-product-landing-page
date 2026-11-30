@@ -15,7 +15,7 @@ export function productMeta(p: Product): Meta {
     {
       '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.seo.description,
       category: p.category, ...(image ? { image: abs(image) } : {}),
-      offers: { '@type': 'Offer', priceCurrency: p.currency, price: p.price, availability: p.paymentUrl ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder', url },
+      ...(p.price !== undefined && p.paymentUrl ? { offers: { '@type': 'Offer', priceCurrency: p.currency, price: p.price, availability: 'https://schema.org/InStock', url } } : {}),
     },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },

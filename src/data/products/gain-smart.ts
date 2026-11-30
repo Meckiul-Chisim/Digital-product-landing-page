@@ -21,14 +21,17 @@ const product: Product = {
   // Direct payment page (Buy goes straight to checkout). Confirm the live price before launch.
   paymentUrl: 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment',
   paymentNote: 'Checkout and delivery are handled by Peerseek.',
+  related: ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook'],
   featured: true,
   status: 'published',
   contents: [
     { title: "Beginner's Guide to Affordable Muscle Gain", description: 'Fundamentals, budget-friendly food choices, illustrative meal plans and a structured 12-week approach.', detail: '103 pages' },
-    { title: 'Nutrition Planner', description: 'Calorie and protein worksheets, daily logs, weekly meal planners and grocery lists.', detail: '47 pages · 14 daily logs · 12 weekly planners' },
-    { title: 'Workout Tracker', description: 'Weekly logs for a 3-day full-body routine (Program A) and a 4-day upper/lower routine (Program B).', detail: '32 pages · 12 weekly logs per program' },
+    { title: 'Nutrition Planner', description: 'Calorie and protein worksheets, daily logs, weekly meal planners and grocery lists.', detail: '47 pages · 14 daily logs · 12 weekly planners',
+      image: { src: '/products/gain-smart-nutrition-planner/cover.webp', alt: 'GAIN SMART Nutrition Planner cover', width: 720, height: 1019 } },
+    { title: 'Workout Tracker', description: 'Weekly logs for a 3-day full-body routine (Program A) and a 4-day upper/lower routine (Program B).', detail: '32 pages · 12 weekly logs per program',
+      image: { src: '/products/gain-smart-workout-tracker/cover.webp', alt: 'GAIN SMART Workout Tracker cover', width: 720, height: 1019 } },
     { title: '12-Week Progress Workbook', description: 'Weekly planning, habit and sleep tracking, progress reviews and reflection pages.', detail: '29 pages',
-      image: { src: '/products/gain-smart/workbook-cover.webp', alt: 'GAIN SMART 12-Week Progress Workbook cover', width: 414, height: 585 } },
+      image: { src: '/products/gain-smart-12-week-workbook/cover.webp', alt: 'GAIN SMART 12-Week Progress Workbook cover', width: 720, height: 1019 } },
   ],
   benefits: [
     { title: 'Understand the basics', description: 'Learn the foundations of nutrition and beginner training in plain language.' },
@@ -36,10 +39,10 @@ const product: Product = {
     { title: 'Review and adjust', description: 'Track what you actually do and make thoughtful changes over 12 weeks.' },
   ],
   previews: [
-    { src: '/products/gain-smart/workbook-cover.webp', alt: 'Cover of the GAIN SMART 12-Week Progress Workbook', caption: '12-Week Progress Workbook: cover', width: 414, height: 585 },
-    { src: '/products/gain-smart/nutrition-planner.webp', alt: 'Nutrition Planner page: My Calorie and Protein Estimate', caption: 'Nutrition Planner: calorie and protein worksheet', width: 413, height: 583 },
-    { src: '/products/gain-smart/workout-tracker.webp', alt: 'Workout Tracker page: Weekly Workout Log, Program A, Week 1', caption: 'Workout Tracker: weekly log, Program A', width: 402, height: 571 },
-    { src: '/products/gain-smart/guide-chapter.webp', alt: 'Guide page: Chapter 1, Why Building Muscle Can Feel Difficult', caption: 'Guide: Chapter 1', width: 402, height: 540 },
+    { src: '/products/gain-smart-12-week-workbook/week-1.webp', alt: 'Workbook page: Week 1, Foundation phase', caption: '12-Week Workbook: Week 1', width: 720, height: 1019 },
+    { src: '/products/gain-smart-nutrition-planner/calorie-worksheet.webp', alt: 'Nutrition Planner page: My Calorie and Protein Estimate', caption: 'Nutrition Planner: calorie and protein worksheet', width: 720, height: 1019 },
+    { src: '/products/gain-smart-workout-tracker/program-a-week-1.webp', alt: 'Workout Tracker page: Program A, Week 1 weekly workout log', caption: 'Workout Tracker: Program A, Week 1', width: 720, height: 1019 },
+    { src: '/products/gain-smart-guide/chapter-1.webp', alt: 'Guide page: Chapter 1, Why Building Muscle Can Feel Difficult', caption: 'Guide: Chapter 1', width: 402, height: 540 },
   ],
   features: ['Four PDF resources', 'Beginner-friendly structure', 'Affordable food planning', 'Printable trackers', 'One-time payment', 'No physical shipping'],
   audience: {

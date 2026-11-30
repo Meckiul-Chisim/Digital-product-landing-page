@@ -6,7 +6,7 @@ let fail = 0
 const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fail++ }
 const b = await chromium.launch()
 
-const routes = ['/', '/products', '/categories', '/categories/fitness-nutrition', '/products/gain-smart', '/about', '/contact', '/privacy', '/terms', '/refund-policy', '/digital-delivery']
+const routes = ['/', '/products', '/categories', '/categories/fitness-nutrition', '/products/gain-smart', '/products/gain-smart-guide', '/products/gain-smart-nutrition-planner', '/products/gain-smart-workout-tracker', '/products/gain-smart-12-week-workbook', '/about', '/contact', '/privacy', '/terms', '/refund-policy', '/digital-delivery']
 for (const [name, vp] of [['mobile', { width: 375, height: 800 }], ['tablet', { width: 820, height: 1000 }], ['desktop', { width: 1366, height: 900 }]]) {
   const ctx = await b.newContext({ viewport: vp }); const page = await ctx.newPage()
   const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && !/ERR_TUNNEL|ERR_NAME_NOT_RESOLVED|ERR_INTERNET/.test(m.text()) && errors.push(m.text()))
@@ -80,6 +80,20 @@ ok((await barTop()) >= 800, 'sticky buy bar hidden at top of page')
 await sp.evaluate(() => scrollTo(0, 1200)); await sp.waitForTimeout(500)
 ok((await barTop()) < 800, 'sticky buy bar shows after scrolling past hero')
 await sctx.close()
+
+// individual products: listed, own pages, no invented price or checkout link
+const ictx = await b.newContext({ viewport: { width: 1366, height: 800 } }); const ip = await ictx.newPage()
+await ip.goto(BASE + '/products', { waitUntil: 'networkidle' })
+ok((await ip.locator('[data-testid=product-card]').count()) === 5, 'catalogue lists the bundle and 4 individual products')
+for (const slug of ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook']) {
+  await ip.goto(`${BASE}/products/${slug}`, { waitUntil: 'networkidle' })
+  ok((await ip.locator('[data-testid=buy]:not(#related *)').count()) === 0 && (await ip.getByText('Currently unavailable').count()) >= 1 && (await ip.getByText('Price to be announced').count()) >= 1, `${slug}: price to be announced, buy unavailable, no fake link`)
+  ok((await ip.locator('#related [data-testid=product-card]').count()) === 4, `${slug}: links to 4 related products`)
+  ok((await ip.title()).includes('GAIN SMART'), `${slug}: own page title`)
+}
+await ip.goto(BASE + '/products?sort=price-asc', { waitUntil: 'networkidle' })
+ok((await ip.locator('[data-testid=product-card]').first().innerText()).includes('GAIN SMART'), 'price sort puts priced product before unpriced ones')
+await ictx.close()
 
 // theme: toggle, persist across reload, dark applies before paint
 const tctx = await b.newContext({ viewport: { width: 1366, height: 800 }, colorScheme: 'light' }); const tp = await tctx.newPage()

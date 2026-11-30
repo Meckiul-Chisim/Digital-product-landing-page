@@ -21,12 +21,15 @@ export interface Product {
   cover?: ImageAsset
   gallery?: ImageAsset[]
   previews?: ImageAsset[]
-  price: number
+  /** Leave out until the price is confirmed: the site then shows "Price to be announced". */
+  price?: number
   originalPrice?: number
   currency: 'INR' | 'USD' | 'EUR' | 'GBP'
   /** The ONLY checkout destination for this product. Must be https. Missing/invalid shows "unavailable". */
   paymentUrl?: string
   paymentNote?: string
+  /** Slugs of other products to suggest on this page (e.g. the bundle and its parts). */
+  related?: string[]
   featured?: boolean
   status: PublicationStatus
   contents: { title: string; description: string; detail?: string; image?: ImageAsset }[]
