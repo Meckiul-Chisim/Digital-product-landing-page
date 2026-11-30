@@ -3,7 +3,7 @@ export type ProductTheme = 'fitness' | 'business' | 'productivity'
 export type PublicationStatus = 'published' | 'draft' | 'coming-soon'
 export type SectionKey = 'overview' | 'contents' | 'benefits' | 'features' | 'audience' | 'previews' | 'delivery' | 'faq'
 
-export interface ImageAsset { src: string; alt: string; width?: number; height?: number }
+export interface ImageAsset { src: string; alt: string; width?: number; height?: number; caption?: string }
 
 export interface Product {
   id: string
@@ -29,7 +29,7 @@ export interface Product {
   paymentNote?: string
   featured?: boolean
   status: PublicationStatus
-  contents: { title: string; description: string; detail?: string }[]
+  contents: { title: string; description: string; detail?: string; image?: ImageAsset }[]
   benefits: { title: string; description: string }[]
   features: string[]
   audience?: { forWho: string[]; notForWho?: string[] }

@@ -11,7 +11,7 @@ export const productTypes: Record<ProductTypeId, TypeConfig> = {
   'guide-bundle': {
     label: 'Guide bundle', theme: 'fitness',
     sections: ['overview', 'contents', 'previews', 'benefits', 'features', 'audience', 'delivery', 'faq'],
-    headings: { contents: { title: "What's inside", intro: 'Every file in the bundle, in the order you would use it.' }, features: { title: 'Built to be used' } },
+    headings: { previews: { title: 'Look inside', intro: 'Pages from the actual files.' }, contents: { title: "What's inside", intro: 'Every file in the bundle, in the order you would use it.' }, features: { title: 'Built to be used' } },
   },
   ebook: {
     label: 'E-book', theme: 'productivity',

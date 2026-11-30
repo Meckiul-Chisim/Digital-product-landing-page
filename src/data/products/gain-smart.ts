@@ -27,12 +27,19 @@ const product: Product = {
     { title: "Beginner's Guide to Affordable Muscle Gain", description: 'Fundamentals, budget-friendly food choices, illustrative meal plans and a structured 12-week approach.', detail: '103 pages' },
     { title: 'Nutrition Planner', description: 'Calorie and protein worksheets, daily logs, weekly meal planners and grocery lists.', detail: '47 pages · 14 daily logs · 12 weekly planners' },
     { title: 'Workout Tracker', description: 'Weekly logs for a 3-day full-body routine (Program A) and a 4-day upper/lower routine (Program B).', detail: '32 pages · 12 weekly logs per program' },
-    { title: '12-Week Progress Workbook', description: 'Weekly planning, habit and sleep tracking, progress reviews and reflection pages.', detail: '29 pages' },
+    { title: '12-Week Progress Workbook', description: 'Weekly planning, habit and sleep tracking, progress reviews and reflection pages.', detail: '29 pages',
+      image: { src: '/products/gain-smart/workbook-cover.webp', alt: 'GAIN SMART 12-Week Progress Workbook cover', width: 414, height: 585 } },
   ],
   benefits: [
     { title: 'Understand the basics', description: 'Learn the foundations of nutrition and beginner training in plain language.' },
     { title: 'Make a realistic plan', description: 'Organise meals and workouts around your budget and schedule.' },
     { title: 'Review and adjust', description: 'Track what you actually do and make thoughtful changes over 12 weeks.' },
+  ],
+  previews: [
+    { src: '/products/gain-smart/workbook-cover.webp', alt: 'Cover of the GAIN SMART 12-Week Progress Workbook', caption: '12-Week Progress Workbook: cover', width: 414, height: 585 },
+    { src: '/products/gain-smart/nutrition-planner.webp', alt: 'Nutrition Planner page: My Calorie and Protein Estimate', caption: 'Nutrition Planner: calorie and protein worksheet', width: 413, height: 583 },
+    { src: '/products/gain-smart/workout-tracker.webp', alt: 'Workout Tracker page: Weekly Workout Log, Program A, Week 1', caption: 'Workout Tracker: weekly log, Program A', width: 402, height: 571 },
+    { src: '/products/gain-smart/guide-chapter.webp', alt: 'Guide page: Chapter 1, Why Building Muscle Can Feel Difficult', caption: 'Guide: Chapter 1', width: 402, height: 540 },
   ],
   features: ['Four PDF resources', 'Beginner-friendly structure', 'Affordable food planning', 'Printable trackers', 'One-time payment', 'No physical shipping'],
   audience: {
@@ -54,6 +61,7 @@ const product: Product = {
   seo: {
     title: 'GAIN SMART: Beginner Muscle Gain Guide & Planner Bundle',
     description: 'A four-part digital toolkit: 103-page beginner guide, nutrition planner, workout tracker and 12-week workbook.',
+    ogImage: '/products/gain-smart/og.jpg',
     keywords: ['muscle gain guide', 'beginner workout tracker', 'nutrition planner'],
   },
   createdAt: '2026-11-01',

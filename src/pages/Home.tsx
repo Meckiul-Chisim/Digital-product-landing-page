@@ -10,14 +10,14 @@ import { BuyButton, Container, PriceTag, ProductGrid, Reveal, SectionHeading } f
 import { btn } from '../lib/cn'
 import { BookStackArt, HeroComposition, OpenBookArt, ProductVisual } from '../components/Book'
 import type { Product } from '../data/types'
-import { bookTitles } from '../lib/books'
+import { bookItems, bookTitles } from '../lib/books'
 import { CategoryIcon } from './Categories'
 
 function Hero() {
   const lead = products.find((p) => p.featured) ?? products[0]
   // Books in the hero come from the catalogue: the lead product's parts, or the products themselves.
   const items = lead && bookTitles(lead).length >= 2
-    ? bookTitles(lead).map((t) => ({ title: t, label: lead.name }))
+    ? bookItems(lead).map((b) => ({ title: b.title, label: lead.name, image: b.image?.src }))
     : products.slice(0, 4).map((p) => ({ title: p.name, label: p.type.replace('-', ' ') }))
   return (
     <section className="relative overflow-hidden border-b border-line">

@@ -2,15 +2,17 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useState, type CSSProperties } from 'react'
 import type { Product } from '../data/types'
 import { cn } from '../lib/cn'
-import { bookTitles } from '../lib/books'
+import { bookItems } from '../lib/books'
 
 type Tone = 'accent' | 'ink' | 'paper' | 'sage'
 const tones: Tone[] = ['accent', 'ink', 'paper', 'sage']
 
-interface BookProps { title: string; label?: string; foot?: string; tone?: Tone; className?: string; style?: CSSProperties }
+interface BookProps { title: string; label?: string; foot?: string; tone?: Tone; image?: string; className?: string; style?: CSSProperties }
 
 /** A single CSS book cover. Reused everywhere a product needs a visual. */
-export function Book({ title, label, foot, tone = 'accent', className, style }: BookProps) {
+export function Book({ title, label, foot, tone = 'accent', image, className, style }: BookProps) {
+  if (image)
+    return <div className={cn('book', className)} data-tone={tone} style={style}><img className="book-img" src={image} alt={title} loading="lazy" decoding="async" /></div>
   return (
     <div className={cn('book', className)} data-tone={tone} style={style} role="img" aria-label={title}>
       <div className="book-face">
@@ -26,7 +28,8 @@ const shortLabel = (p: Product) => p.type.replace('-', ' ')
 
 /** The visual for a product card or page: its cover image if it has one, else a fan of mockup books. */
 export function ProductVisual({ product, className, large }: { product: Product; className?: string; large?: boolean }) {
-  const titles = bookTitles(product)
+  const items = bookItems(product)
+  const titles = items.map((i) => i.title)
   const label = shortLabel(product)
   return (
     <div className={cn('stage grain aspect-[4/3]', className)} aria-hidden={false}>
@@ -37,10 +40,10 @@ export function ProductVisual({ product, className, large }: { product: Product;
       ) : titles.length >= 3 ? (
         <>
           <div className="fan-item w-[30%]" style={{ left: '9%', top: '17%', ['--r' as string]: '-9deg', ['--hx' as string]: '-3%', ['--hr' as string]: '-3deg' }}>
-            <Book title={titles[1]} label={label} tone="ink" />
+            <Book title={titles[1]} label={label} tone="ink" image={items[1].image?.src} />
           </div>
           <div className="fan-item w-[30%]" style={{ right: '9%', top: '15%', ['--r' as string]: '8deg', ['--hx' as string]: '3%', ['--hr' as string]: '3deg' }}>
-            <Book title={titles[2]} label={label} tone="paper" />
+            <Book title={titles[2]} label={label} tone="paper" image={items[2].image?.src} />
           </div>
           <div className="fan-item w-[34%]" style={{ left: '33%', top: '9%', ['--r' as string]: '0deg' }}>
             <Book title={large ? titles[0] : product.name} label={label} foot={product.badge} tone="accent" />
@@ -80,7 +83,7 @@ function Photo({ src, slot }: { src: string; slot: (typeof photoSlots)[number] }
   )
 }
 
-export function HeroComposition({ items, photos = [] }: { items: { title: string; label?: string }[]; photos?: string[] }) {
+export function HeroComposition({ items, photos = [] }: { items: { title: string; label?: string; image?: string }[]; photos?: string[] }) {
   const reduce = useReducedMotion()
   const { scrollY } = useScroll()
   const y0 = useTransform(scrollY, [0, 700], [0, reduce ? 0 : slots[0].speed])
@@ -99,7 +102,7 @@ export function HeroComposition({ items, photos = [] }: { items: { title: string
         return (
           <motion.div key={b.title} className="absolute" style={{ left: s.left, top: s.top, width: s.w, zIndex: s.z, y: ys[i] }}>
             <div className="float" style={{ ['--r' as string]: s.r, ['--dur' as string]: s.dur, ['--delay' as string]: s.delay } as CSSProperties}>
-              <Book title={b.title} label={b.label} tone={tones[i % 4]} />
+              <Book title={b.title} label={b.label} tone={tones[i % 4]} image={b.image} />
             </div>
           </motion.div>
         )

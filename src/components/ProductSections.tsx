@@ -3,6 +3,7 @@ import type { Product, SectionKey } from '../data/types'
 import { defaultHeadings, productTypes } from '../data/productTypes'
 import { visibleSections } from '../lib/sections'
 import { Book } from './Book'
+import PreviewGallery from './PreviewGallery'
 import { CheckList, Container, FAQ, Reveal, SectionHeading } from './ui'
 
 function Section({ k, p }: { k: SectionKey; p: Product }) {
@@ -16,7 +17,7 @@ function Section({ k, p }: { k: SectionKey; p: Product }) {
         <ol className="grid gap-4 md:grid-cols-2">
           {p.contents.map((c, i) => (
             <li key={c.title} className="flex gap-5 rounded-lg border border-line bg-surface p-5">
-              {p.type === 'guide-bundle' && <div className="hidden w-20 shrink-0 sm:block"><Book title={c.title} label={`Part ${i + 1}`} tone={(['accent', 'ink', 'paper', 'sage'] as const)[i % 4]} /></div>}
+              {p.type === 'guide-bundle' && <div className="hidden w-20 shrink-0 sm:block"><Book title={c.title} label={`Part ${i + 1}`} image={c.image?.src} tone={(['accent', 'ink', 'paper', 'sage'] as const)[i % 4]} /></div>}
               <div className="min-w-0"><p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent"><FileText className="size-4" aria-hidden />Part {i + 1}{c.detail && <span className="font-normal normal-case tracking-normal text-muted">· {c.detail}</span>}</p>
               <h3 className="text-lg font-bold">{c.title}</h3><p className="mt-1 text-muted">{c.description}</p></div>
             </li>))}
@@ -33,8 +34,7 @@ function Section({ k, p }: { k: SectionKey; p: Product }) {
           {!!p.audience!.notForWho?.length && <div><h3 className="mb-3 font-bold">Not intended for</h3><ul className="list-disc space-y-2 pl-5 text-muted">{p.audience!.notForWho.map((t) => <li key={t}>{t}</li>)}</ul></div>}
         </div></>)
     case 'previews':
-      return (<><SectionHeading title={h.title} />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{p.previews!.map((im) => <img key={im.src} src={im.src} alt={im.alt} loading="lazy" decoding="async" className="rounded-md border border-line" />)}</div></>)
+      return (<><SectionHeading title={h.title} intro={h.intro} /><PreviewGallery images={p.previews!} /></>)
     case 'delivery':
       return (<><SectionHeading title={h.title} intro={p.delivery!.format} />
         <ol className="grid gap-4 md:grid-cols-3">{p.delivery!.steps.map((s, i) => <li key={s} className="rounded-lg border border-line bg-surface p-5"><span className="text-sm font-semibold text-accent">Step {i + 1}</span><p className="mt-1">{s}</p></li>)}</ol>
