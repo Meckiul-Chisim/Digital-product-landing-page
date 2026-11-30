@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { Product } from '../data/types'
 import { cn } from '../lib/cn'
 import { bookTitles } from '../lib/books'
@@ -63,7 +63,24 @@ const slots = [
   { left: '42%', top: '54%', w: '25%', r: '3deg', speed: 55, dur: '12s', delay: '-2s', z: 4 },
 ]
 
-export function HeroComposition({ items }: { items: { title: string; label?: string }[] }) {
+const photoSlots = [
+  { right: '-2%', top: '-3%', w: '26%', r: '9deg' },
+  { left: '-2%', bottom: '-3%', w: '24%', r: '-8deg' },
+]
+
+/** Decorative photo that removes itself if it fails to load. */
+function Photo({ src, slot }: { src: string; slot: (typeof photoSlots)[number] }) {
+  const [ok, setOk] = useState(true)
+  if (!ok) return null
+  const { w, r, ...pos } = slot
+  return (
+    <div className="absolute z-0 aspect-[4/5] overflow-hidden rounded-md border border-line opacity-80 shadow-[var(--shadow)]" style={{ ...pos, width: w, transform: `rotate(${r})` }} aria-hidden>
+      <img src={src} alt="" loading="lazy" decoding="async" onError={() => setOk(false)} className="size-full object-cover saturate-[.8]" />
+    </div>
+  )
+}
+
+export function HeroComposition({ items, photos = [] }: { items: { title: string; label?: string }[]; photos?: string[] }) {
   const reduce = useReducedMotion()
   const { scrollY } = useScroll()
   const y0 = useTransform(scrollY, [0, 700], [0, reduce ? 0 : slots[0].speed])
@@ -76,6 +93,7 @@ export function HeroComposition({ items }: { items: { title: string; label?: str
   return (
     <div className="stage grain relative aspect-square w-full rounded-lg border border-line sm:aspect-[5/4]" data-testid="hero-visual">
       <BookStackArt className="absolute -bottom-6 -right-6 w-2/5 text-ink opacity-[.07]" />
+      {photos.slice(0, 2).map((src, i) => <Photo key={src} src={src} slot={photoSlots[i]} />)}
       {shown.map((b, i) => {
         const s = single ? { ...slots[0], left: '32%', top: '10%', w: '36%' } : slots[i]
         return (

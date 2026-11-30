@@ -18,8 +18,8 @@ const product: Product = {
   price: 399,
   originalPrice: 449,
   currency: 'INR',
-  // Copied from the existing GAIN SMART landing page. Confirm the live listing and price before launch.
-  paymentUrl: 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/gain-smart-beginner-muscle-gain-guide',
+  // Direct payment page (Buy goes straight to checkout). Confirm the live price before launch.
+  paymentUrl: 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment',
   paymentNote: 'Checkout and delivery are handled by Peerseek.',
   featured: true,
   status: 'published',

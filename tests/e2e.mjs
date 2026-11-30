@@ -9,7 +9,7 @@ const b = await chromium.launch()
 const routes = ['/', '/products', '/categories', '/categories/fitness-nutrition', '/products/gain-smart', '/about', '/contact', '/privacy', '/terms', '/refund-policy', '/digital-delivery']
 for (const [name, vp] of [['mobile', { width: 375, height: 800 }], ['tablet', { width: 820, height: 1000 }], ['desktop', { width: 1366, height: 900 }]]) {
   const ctx = await b.newContext({ viewport: vp }); const page = await ctx.newPage()
-  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && !/ERR_TUNNEL|ERR_NAME_NOT_RESOLVED|ERR_INTERNET/.test(m.text()) && errors.push(m.text()))
   for (const r of routes) {
     const res = await page.goto(BASE + r, { waitUntil: 'networkidle' })
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)
@@ -30,7 +30,7 @@ ok((await page.locator('h1').innerText()).includes('not found'), 'unknown produc
 // Buy link goes to product paymentUrl only
 await page.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
 const href = await page.locator('[data-testid=buy]').first().getAttribute('href')
-ok(href === 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/gain-smart-beginner-muscle-gain-guide', 'GAIN SMART buy button uses its own paymentUrl')
+ok(href === 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment', 'GAIN SMART buy button uses its own paymentUrl')
 ok((await page.locator('[data-testid=buy]').count()) >= 2, 'buy button repeated at end of page')
 // sticky header
 await page.evaluate(() => scrollTo(0, 1500))

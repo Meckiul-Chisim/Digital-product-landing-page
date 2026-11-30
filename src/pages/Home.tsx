@@ -35,7 +35,7 @@ function Hero() {
             {['Digital download', 'No physical shipping', 'One-time payment'].map((t) => <li key={t} className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-accent" aria-hidden />{t}</li>)}
           </ul>
         </div>
-        {items.length > 0 && <HeroComposition items={items} />}
+        {items.length > 0 && <HeroComposition items={items} photos={site.heroPhotos} />}
       </Container>
     </section>
   )

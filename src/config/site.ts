@@ -11,6 +11,12 @@ export const site = {
   // Set VITE_SITE_URL at build time (e.g. https://shop.example.com). Used for canonical, OG and sitemap.
   url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ?? '',
   checkoutOpensInNewTab: false,
+  // Decorative book photos behind the hero books (hotlinked from Unsplash, free to use). Remove or replace freely:
+  // a failed image hides itself, so the hero never shows a broken-image icon. Prefer hosting your own in /public.
+  heroPhotos: [
+    'https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=520&q=80',
+    'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=520&q=80',
+  ] as string[],
   nav: [
     { to: '/', label: 'Home' },
     { to: '/products', label: 'All Products' },
