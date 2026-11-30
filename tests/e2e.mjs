@@ -62,6 +62,25 @@ await mp.waitForURL('**/about')
 await mp.getByLabel('Open menu').waitFor({ timeout: 3000 }).catch(() => {})
 ok((await mp.locator('#mobile-nav').count()) === 0, 'mobile menu opens, navigates, closes')
 
+// Buy redirects straight to the payment page (external request is intercepted, not sent)
+const PAY = 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment'
+const bctx = await b.newContext({ viewport: { width: 1366, height: 800 } }); const bp = await bctx.newPage()
+let hit = ''; await bp.route('https://peerseek.io/**', (r) => { hit = r.request().url(); return r.abort() })
+await bp.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
+await bp.locator('[data-testid=buy]').first().click(); await bp.waitForTimeout(500)
+ok(hit === PAY, `Buy click goes directly to ${PAY} (${hit})`)
+await bp.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
+await bp.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'FAQ' }).first().click().catch(() => {})
+await bctx.close()
+// mobile sticky buy bar
+const sctx = await b.newContext({ viewport: { width: 390, height: 800 } }); const sp = await sctx.newPage()
+await sp.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
+const barTop = () => sp.locator('div.fixed.bottom-0').evaluate((e) => e.getBoundingClientRect().top)
+ok((await barTop()) >= 800, 'sticky buy bar hidden at top of page')
+await sp.evaluate(() => scrollTo(0, 1200)); await sp.waitForTimeout(500)
+ok((await barTop()) < 800, 'sticky buy bar shows after scrolling past hero')
+await sctx.close()
+
 // theme: toggle, persist across reload, dark applies before paint
 const tctx = await b.newContext({ viewport: { width: 1366, height: 800 }, colorScheme: 'light' }); const tp = await tctx.newPage()
 await tp.goto(BASE + '/', { waitUntil: 'networkidle' })

@@ -1,18 +1,9 @@
 import { FileText, ShieldCheck } from 'lucide-react'
 import type { Product, SectionKey } from '../data/types'
 import { defaultHeadings, productTypes } from '../data/productTypes'
+import { visibleSections } from '../lib/sections'
+import { Book } from './Book'
 import { CheckList, Container, FAQ, Reveal, SectionHeading } from './ui'
-
-const has: Record<SectionKey, (p: Product) => boolean> = {
-  overview: (p) => p.description.length > 0,
-  contents: (p) => p.contents.length > 0,
-  benefits: (p) => p.benefits.length > 0,
-  features: (p) => p.features.length > 0,
-  audience: (p) => !!p.audience?.forWho.length,
-  previews: (p) => !!p.previews?.length,
-  delivery: (p) => !!p.delivery,
-  faq: (p) => p.faq.length > 0,
-}
 
 function Section({ k, p }: { k: SectionKey; p: Product }) {
   const cfg = productTypes[p.type]
@@ -24,9 +15,10 @@ function Section({ k, p }: { k: SectionKey; p: Product }) {
       return (<><SectionHeading title={h.title} intro={h.intro} />
         <ol className="grid gap-4 md:grid-cols-2">
           {p.contents.map((c, i) => (
-            <li key={c.title} className="rounded-lg border border-line bg-surface p-5">
-              <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent"><FileText className="size-4" aria-hidden />Part {i + 1}{c.detail && <span className="font-normal normal-case tracking-normal text-muted">· {c.detail}</span>}</p>
-              <h3 className="text-lg font-bold">{c.title}</h3><p className="mt-1 text-muted">{c.description}</p>
+            <li key={c.title} className="flex gap-5 rounded-lg border border-line bg-surface p-5">
+              {p.type === 'guide-bundle' && <div className="hidden w-20 shrink-0 sm:block"><Book title={c.title} label={`Part ${i + 1}`} tone={(['accent', 'ink', 'paper', 'sage'] as const)[i % 4]} /></div>}
+              <div className="min-w-0"><p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent"><FileText className="size-4" aria-hidden />Part {i + 1}{c.detail && <span className="font-normal normal-case tracking-normal text-muted">· {c.detail}</span>}</p>
+              <h3 className="text-lg font-bold">{c.title}</h3><p className="mt-1 text-muted">{c.description}</p></div>
             </li>))}
         </ol></>)
     case 'benefits':
@@ -53,11 +45,11 @@ function Section({ k, p }: { k: SectionKey; p: Product }) {
 }
 
 export default function ProductSections({ product }: { product: Product }) {
-  const order = productTypes[product.type].sections.filter((k) => has[k](product))
+  const order = visibleSections(product)
   return (
     <>
       {order.map((k) => (
-        <section key={k} id={k} className="py-10 sm:py-14"><Container><Reveal><Section k={k} p={product} /></Reveal></Container></section>
+        <section key={k} id={k} className="py-10 sm:py-14 scroll-mt-32"><Container><Reveal><Section k={k} p={product} /></Reveal></Container></section>
       ))}
       {!!product.notices?.length && <Container className="pb-4"><p className="border-t border-line pt-6 text-sm text-muted">{product.notices.join(' ')}</p></Container>}
     </>

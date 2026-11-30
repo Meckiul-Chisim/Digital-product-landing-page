@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { useParams } from 'react-router-dom'
+import { Check } from 'lucide-react'
 import { getProduct, getCategory } from '../data'
 import { productTypes } from '../data/productTypes'
 import { productMeta } from '../lib/seo'
@@ -6,10 +8,13 @@ import { useSeo } from '../hooks/useSeo'
 import { BuyButton, Breadcrumbs, Container, PriceTag } from '../components/ui'
 import { ProductVisual } from '../components/Book'
 import ProductSections from '../components/ProductSections'
+import ProductNav from '../components/ProductNav'
+import StickyBuyBar from '../components/StickyBuyBar'
 import NotFound from './NotFound'
 
 export default function ProductDetails() {
   const { slug = '' } = useParams()
+  const buyRef = useRef<HTMLDivElement>(null)
   const product = getProduct(slug)
   useSeo(product ? productMeta(product) : { title: 'Not found', description: 'Page not found.', path: `/products/${slug}`, noindex: true })
   if (!product) return <NotFound />
@@ -25,17 +30,21 @@ export default function ProductDetails() {
             <h1 className="text-4xl font-extrabold sm:text-5xl">{product.heroHeadline}</h1>
             {product.heroSubheadline && <p className="mt-4 text-lg text-muted">{product.heroSubheadline}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-4"><PriceTag product={product} /></div>
-            <div className="mt-5 max-w-xs"><BuyButton product={product} className="w-full" /></div>
+            <ul className="mt-6 space-y-2 text-sm">{product.contents.slice(0, 4).map((c) => <li key={c.title} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />{c.title}</li>)}</ul>
+            <div ref={buyRef} className="mt-6 max-w-xs"><BuyButton product={product} className="w-full" /></div>
             {product.paymentNote && <p className="mt-3 text-xs text-muted">{product.paymentNote}</p>}
           </div>
           <ProductVisual product={product} large className="rounded-lg border border-line" />
         </div>
       </Container>
+      <ProductNav product={product} />
       <ProductSections product={product} />
       <Container className="py-10"><div className="flex flex-col items-start justify-between gap-4 rounded-lg bg-accent-soft p-8 sm:flex-row sm:items-center">
         <div><h2 className="text-xl font-bold">{product.name}</h2><PriceTag product={product} /></div>
         <div className="w-full sm:w-64"><BuyButton product={product} className="w-full" /></div>
       </div></Container>
+      <StickyBuyBar product={product} watch={buyRef} />
+      <div className="h-16 md:hidden" aria-hidden />
     </div>
   )
 }

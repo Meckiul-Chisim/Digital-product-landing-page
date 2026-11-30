@@ -41,7 +41,7 @@ const product: Product = {
   },
   delivery: {
     format: 'Digital download (PDF)',
-    steps: ['Purchase through the secure checkout.', 'Follow the download instructions on your order page.', 'Open the four PDFs on any device, or print the trackers.'],
+    steps: ['Buy through the checkout link.', 'Follow the download instructions on your order page.', 'Open the four PDFs on any device, or print the trackers.'],
   },
   notices: ['Educational content only. Not medical or individualised nutrition advice. Results vary and are not guaranteed.'],
   faq: [
