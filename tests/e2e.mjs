@@ -121,6 +121,8 @@ ok(offer.includes('₹426') && offer.includes('₹399') && offer.includes('₹27
 ok((await ip.getByTestId('bundle-offer').locator('[data-testid=buy]').getAttribute('href')) === 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment', 'bundle buy uses its own payment URL')
 await ip.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
 ok((await ip.getByTestId('bundle-offer').count()) === 1, 'bundle page compares individual vs bundle')
+await ip.goto(BASE + '/contact', { waitUntil: 'networkidle' })
+ok((await ip.locator('a[href="mailto:meckiulchisim@gmail.com"]').count()) === 1 && (await ip.locator('a[href="tel:+918822537739"]').count()) === 1, 'contact page: email and phone links')
 await ip.goto(BASE + '/faq', { waitUntil: 'networkidle' })
 ok((await ip.locator('details').count()) >= 10 && (await ip.locator('script[type="application/ld+json"]').count()) === 1, 'FAQ page with FAQPage structured data')
 await ip.goto(BASE + '/products', { waitUntil: 'networkidle' })

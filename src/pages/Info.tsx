@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Mail } from 'lucide-react'
+import { Mail, MapPin, Phone } from 'lucide-react'
 import { site } from '../config/site'
 import type { LegalDoc } from '../data/legal'
 import { staticPages } from '../data/pages'
@@ -29,13 +29,15 @@ export function About() {
 
 export function Contact() {
   useSeo(staticPages[4])
+  const row = 'flex items-center gap-3 rounded-lg border border-line bg-surface p-5'
   return (
-    <Container className="max-w-3xl py-12">
+    <Container className="max-w-3xl py-12 sm:py-16">
       <h1 className="text-3xl font-extrabold sm:text-4xl">Contact</h1>
-      <p className="mt-6 text-lg text-muted">Questions about a product or your download? Email us and include your order details.</p>
-      <div className="mt-6 flex items-center gap-3 rounded-lg border border-line bg-surface p-5">
-        <Mail className="size-5 text-accent" aria-hidden />
-        {site.contactEmail ? <a className="font-semibold underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : <span className="text-muted">Contact details will be added soon.</span>}
+      <p className="mt-6 text-lg text-muted">Questions about a product or your download? Get in touch and include your order details.</p>
+      <div className="mt-6 space-y-3">
+        {site.contactEmail && <div className={row}><Mail className="size-5 shrink-0 text-accent" aria-hidden /><a className="font-semibold underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></div>}
+        {site.contactPhone && <div className={row}><Phone className="size-5 shrink-0 text-accent" aria-hidden /><a className="font-semibold underline" href={site.contactPhoneHref}>{site.contactPhone}</a></div>}
+        {site.contactAddress && <div className={row}><MapPin className="size-5 shrink-0 text-accent" aria-hidden /><address className="not-italic">{site.contactAddress}</address></div>}
       </div>
     </Container>
   )

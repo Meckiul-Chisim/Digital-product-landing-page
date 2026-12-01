@@ -1,9 +1,11 @@
+import { site } from '../config/site'
+
 // Placeholder legal text. [[...]] marks what the owner must supply. Have a qualified professional review before launch.
 export interface LegalDoc { path: string; title: string; updated: string; sections: { h: string; p: string[] }[] }
 
 export const legalDocs: LegalDoc[] = [
   { path: '/privacy', title: 'Privacy Policy', updated: '[[Date]]', sections: [
-    { h: 'Who we are', p: ['This site is operated by [[Publisher name]]. Contact: [[Contact email]].'] },
+    { h: 'Who we are', p: ['This site is operated by [[Publisher name]]. Contact: ' + site.contactEmail + '.'] },
     { h: 'What we collect', p: ['This site does not take payments or create accounts. Checkout is handled by a third-party provider, which has its own privacy policy.', '[[Describe any analytics, cookies or contact-form data actually in use. Remove this line if none.]]'] },
     { h: 'Your rights', p: ['[[State the rights and request process that apply in your jurisdiction.]]'] },
   ] },
@@ -19,6 +21,6 @@ export const legalDocs: LegalDoc[] = [
   ] },
   { path: '/digital-delivery', title: 'Digital Delivery', updated: '[[Date]]', sections: [
     { h: 'How it works', p: ['After purchase, the checkout provider shows your order page with download instructions. Nothing is shipped.'] },
-    { h: 'Not received your files?', p: ['Contact [[Contact email]] with your order details. [[State typical response time.]]'] },
+    { h: 'Not received your files?', p: ['Contact ' + site.contactEmail + ' with your order details. [[State typical response time.]]'] },
   ] },
 ]

@@ -7,7 +7,10 @@ export const site = {
   description:
     'Practical, affordable and structured digital resources that help beginners approach muscle gain: a guide, a nutrition planner, a workout tracker and a 12-week workbook.',
   locale: 'en_IN',
-  contactEmail: '', // set to enable the mailto link, e.g. 'hello@example.com'
+  contactEmail: 'meckiulchisim@gmail.com',
+  contactPhone: '+91 8822537739',
+  contactPhoneHref: 'tel:+918822537739',
+  contactAddress: '', // postal address: leave empty to hide it; fill in to show it on the Contact page
   // Set VITE_SITE_URL at build time (e.g. https://shop.example.com). Used for canonical, OG and sitemap.
   url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ?? '',
   checkoutOpensInNewTab: true,
