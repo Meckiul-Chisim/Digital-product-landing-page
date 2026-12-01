@@ -1,8 +1,7 @@
 import type { Product } from '../types'
 
 // Individual product: the GAIN SMART guide on its own. Facts come from the finished 103-page guide.
-// Price set by the owner. paymentUrl is a configuration placeholder: add this product's own Peerseek checkout URL.
-// Until then the Buy button shows "Unavailable" (no link is invented).
+// Price and payment URL set by the owner.
 const product: Product = {
   id: 'gain-smart-guide',
   slug: 'gain-smart-guide',
@@ -23,7 +22,7 @@ const product: Product = {
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
   price: 199,
   currency: 'INR',
-  // paymentUrl: 'https://peerseek.io/...',  // TODO: add checkout URL
+  paymentUrl: 'https://peerseek.io/meckiul_chisim/products/Vkm7nd/payment',
   featured: true,
   sortOrder: 1,
   status: 'published',

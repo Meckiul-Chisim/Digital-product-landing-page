@@ -81,11 +81,11 @@ await sp.evaluate(() => scrollTo(0, 1200)); await sp.waitForTimeout(500)
 ok((await barTop()) < 800, 'sticky buy bar shows after scrolling past hero')
 await sctx.close()
 
-// individual products: own pages, owner-set prices, no invented checkout link
+// individual products: own pages, owner-set prices, exact owner-supplied checkout links
 const ictx = await b.newContext({ viewport: { width: 1366, height: 800 } }); const ip = await ictx.newPage()
 const prices = { 'gain-smart-guide': '₹199', 'gain-smart-nutrition-planner': '₹149', 'gain-smart-workout-tracker': '₹79', 'gain-smart-12-week-workbook': '₹99', 'gain-smart': '₹399' }
-// exact checkout URLs supplied by the owner (payment pages, not showcase pages); the guide has none yet
-const pay = { 'gain-smart-nutrition-planner': 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment', 'gain-smart-workout-tracker': 'https://peerseek.io/meckiul_chisim/products/Xj0blt/payment', 'gain-smart-12-week-workbook': 'https://peerseek.io/meckiul_chisim/products/0tp5yg/payment', 'gain-smart': 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment' }
+// exact checkout URLs supplied by the owner (payment pages, not showcase pages)
+const pay = { 'gain-smart-guide': 'https://peerseek.io/meckiul_chisim/products/Vkm7nd/payment', 'gain-smart-nutrition-planner': 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment', 'gain-smart-workout-tracker': 'https://peerseek.io/meckiul_chisim/products/Xj0blt/payment', 'gain-smart-12-week-workbook': 'https://peerseek.io/meckiul_chisim/products/0tp5yg/payment', 'gain-smart': 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment' }
 const hits = []; await ictx.route('https://peerseek.io/**', (r) => { hits.push(r.request().url()); return r.abort() })
 for (const [slug, price] of Object.entries(prices)) {
   await ip.goto(`${BASE}/products/${slug}`, { waitUntil: 'networkidle' })
@@ -112,7 +112,7 @@ for (const [slug, price] of Object.entries(prices)) {
 // shop card buttons use the same exact URLs
 await ip.goto(BASE + '/shop', { waitUntil: 'networkidle' })
 const cardHrefs = await ip.locator('[data-testid=product-card] [data-testid=buy]').evaluateAll((els) => els.map((e) => e.getAttribute('href')))
-ok(JSON.stringify(cardHrefs.sort()) === JSON.stringify(['https://peerseek.io/meckiul_chisim/products/0tp5yg/payment', 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment', 'https://peerseek.io/meckiul_chisim/products/Xj0blt/payment'].sort()), 'shop cards: exactly 3 buy links (planner, tracker, workbook), guide has none')
+ok(JSON.stringify(cardHrefs.sort()) === JSON.stringify(['https://peerseek.io/meckiul_chisim/products/0tp5yg/payment', 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment', 'https://peerseek.io/meckiul_chisim/products/Vkm7nd/payment', 'https://peerseek.io/meckiul_chisim/products/Xj0blt/payment'].sort()), 'shop cards: 4 buy links (guide, planner, tracker, workbook), each its own exact payment URL')
 // shop: four individual cards, bundle separate with honest comparison
 await ip.goto(BASE + '/shop', { waitUntil: 'networkidle' })
 ok((await ip.locator('[data-testid=product-card]').count()) === 4, 'shop lists the four individual products as cards')
