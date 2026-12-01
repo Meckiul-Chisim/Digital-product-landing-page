@@ -1,7 +1,7 @@
 import type { Product } from '../types'
 
 // Individual product from the GAIN SMART bundle. Facts come from the finished PDF (29 pages).
-// Price set by the owner (INR 99). paymentUrl is still missing: the Buy button shows "Unavailable" until it is added.
+// Price and checkout link set by the owner.
 const product: Product = {
   id: 'gain-smart-12-week-workbook',
   slug: 'gain-smart-12-week-workbook',
@@ -17,7 +17,8 @@ const product: Product = {
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
   price: 99,
   currency: 'INR',
-  // paymentUrl: 'https://peerseek.io/...',  // TODO: add checkout URL
+  // Direct Peerseek payment page (not the showcase page), supplied by the owner. Do not edit by hand-guessing.
+  paymentUrl: 'https://peerseek.io/meckiul_chisim/products/0tp5yg/payment',
   featured: true,
   sortOrder: 4,
   status: 'published',

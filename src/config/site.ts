@@ -10,7 +10,7 @@ export const site = {
   contactEmail: '', // set to enable the mailto link, e.g. 'hello@example.com'
   // Set VITE_SITE_URL at build time (e.g. https://shop.example.com). Used for canonical, OG and sitemap.
   url: (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ?? '',
-  checkoutOpensInNewTab: false,
+  checkoutOpensInNewTab: true,
   // Decorative book photos behind the hero books (hotlinked from Unsplash, free to use). Remove or replace freely:
   // a failed image hides itself, so the hero never shows a broken-image icon. Prefer hosting your own in /public.
   heroPhotos: [] as string[],

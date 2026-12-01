@@ -65,9 +65,9 @@ ok((await mp.locator('#mobile-nav').count()) === 0, 'mobile menu opens, navigate
 // Buy redirects straight to the payment page (external request is intercepted, not sent)
 const PAY = 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment'
 const bctx = await b.newContext({ viewport: { width: 1366, height: 800 } }); const bp = await bctx.newPage()
-let hit = ''; await bp.route('https://peerseek.io/**', (r) => { hit = r.request().url(); return r.abort() })
+let hit = ''; await bctx.route('https://peerseek.io/**', (r) => { hit = r.request().url(); return r.abort() })
 await bp.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
-await bp.locator('[data-testid=buy]').first().click(); await bp.waitForTimeout(500)
+const [pop0] = await Promise.all([bctx.waitForEvent('page'), bp.locator('[data-testid=buy]').first().click()]); await bp.waitForTimeout(500); await pop0.close()
 ok(hit === PAY, `Buy click goes directly to ${PAY} (${hit})`)
 await bp.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
 await bp.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'FAQ' }).first().click().catch(() => {})
@@ -83,15 +83,36 @@ await sctx.close()
 
 // individual products: own pages, owner-set prices, no invented checkout link
 const ictx = await b.newContext({ viewport: { width: 1366, height: 800 } }); const ip = await ictx.newPage()
-const prices = { 'gain-smart-guide': '₹199', 'gain-smart-nutrition-planner': '₹149', 'gain-smart-workout-tracker': '₹79', 'gain-smart-12-week-workbook': '₹99' }
+const prices = { 'gain-smart-guide': '₹199', 'gain-smart-nutrition-planner': '₹149', 'gain-smart-workout-tracker': '₹79', 'gain-smart-12-week-workbook': '₹99', 'gain-smart': '₹399' }
+// exact checkout URLs supplied by the owner (payment pages, not showcase pages); the guide has none yet
+const pay = { 'gain-smart-nutrition-planner': 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment', 'gain-smart-workout-tracker': 'https://peerseek.io/meckiul_chisim/products/Xj0blt/payment', 'gain-smart-12-week-workbook': 'https://peerseek.io/meckiul_chisim/products/0tp5yg/payment', 'gain-smart': 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment' }
+const hits = []; await ictx.route('https://peerseek.io/**', (r) => { hits.push(r.request().url()); return r.abort() })
 for (const [slug, price] of Object.entries(prices)) {
   await ip.goto(`${BASE}/products/${slug}`, { waitUntil: 'networkidle' })
   ok((await ip.getByText(price).count()) >= 1, `${slug}: shows ${price}`)
-  ok((await ip.locator('[data-testid=buy]').count()) === 0 && (await ip.getByText('Currently unavailable').count()) >= 1, `${slug}: Buy unavailable until its checkout URL is added, no fake link`)
-  ok((await ip.locator('#related [data-testid=product-card]').count()) === 3, `${slug}: links to the 3 other products`)
-  ok((await ip.getByTestId('bundle-callout').count()) === 1, `${slug}: points to the complete bundle`)
+  const buy = ip.locator('[data-testid=buy]:not(#related *)')
+  if (pay[slug]) {
+    ok((await buy.first().getAttribute('href')) === pay[slug], `${slug}: buy href is exactly ${pay[slug]}`)
+    const rel = await buy.first().getAttribute('rel')
+    ok((await buy.first().getAttribute('target')) === '_blank' && rel.includes('noopener') && rel.includes('noreferrer'), `${slug}: opens in a new tab with noopener noreferrer`)
+    hits.length = 0
+    const [popup] = await Promise.all([ictx.waitForEvent('page'), buy.first().click()])
+    await popup.waitForTimeout(400)
+    ok(hits.includes(pay[slug]) && hits.length === 1, `${slug}: click opens a new tab requesting exactly ${pay[slug]}`)
+    await popup.close()
+  } else {
+    ok((await buy.count()) === 0 && (await ip.getByText('Awaiting payment URL').count()) >= 1, `${slug}: clearly marked as awaiting its payment URL, no link invented`)
+  }
+  if (slug !== 'gain-smart') {
+    ok((await ip.locator('#related [data-testid=product-card]').count()) === 3, `${slug}: links to the 3 other products`)
+    ok((await ip.getByTestId('bundle-callout').count()) === 1, `${slug}: points to the complete bundle`)
+  }
   ok((await ip.title()).includes('GAIN SMART'), `${slug}: own page title`)
 }
+// shop card buttons use the same exact URLs
+await ip.goto(BASE + '/shop', { waitUntil: 'networkidle' })
+const cardHrefs = await ip.locator('[data-testid=product-card] [data-testid=buy]').evaluateAll((els) => els.map((e) => e.getAttribute('href')))
+ok(JSON.stringify(cardHrefs.sort()) === JSON.stringify(['https://peerseek.io/meckiul_chisim/products/0tp5yg/payment', 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment', 'https://peerseek.io/meckiul_chisim/products/Xj0blt/payment'].sort()), 'shop cards: exactly 3 buy links (planner, tracker, workbook), guide has none')
 // shop: four individual cards, bundle separate with honest comparison
 await ip.goto(BASE + '/shop', { waitUntil: 'networkidle' })
 ok((await ip.locator('[data-testid=product-card]').count()) === 4, 'shop lists the four individual products as cards')

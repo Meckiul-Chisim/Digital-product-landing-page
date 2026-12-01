@@ -1,8 +1,7 @@
 import type { Product } from '../types'
 
 // Individual product from the GAIN SMART bundle. Facts come from the finished PDF (47 pages).
-// Price set by the owner. paymentUrl is a configuration placeholder: add this product's own Peerseek checkout URL.
-// Until then the Buy button shows "Unavailable" (no link is invented).
+// Price and checkout link set by the owner.
 const product: Product = {
   id: 'gain-smart-nutrition-planner',
   slug: 'gain-smart-nutrition-planner',
@@ -18,7 +17,8 @@ const product: Product = {
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
   price: 149,
   currency: 'INR',
-  // paymentUrl: 'https://peerseek.io/...',  // TODO: add checkout URL
+  // Direct Peerseek payment page (not the showcase page), supplied by the owner. Do not edit by hand-guessing.
+  paymentUrl: 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment',
   featured: true,
   sortOrder: 2,
   status: 'published',
