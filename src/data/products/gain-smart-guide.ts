@@ -20,7 +20,7 @@ const product: Product = {
   heroHeadline: 'Understand it. Plan it. Do it for 12 weeks.',
   heroSubheadline: 'The full GAIN SMART guide: fundamentals, affordable Indian food choices, beginner training and a 12-week system.',
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
-  price: 199,
+  price: 129,
   currency: 'INR',
   paymentUrl: 'https://peerseek.io/meckiul_chisim/products/Vkm7nd/payment',
   featured: true,
