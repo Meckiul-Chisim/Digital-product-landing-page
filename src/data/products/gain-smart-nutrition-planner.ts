@@ -15,7 +15,7 @@ const product: Product = {
   heroHeadline: 'Plan what you eat, then track it.',
   heroSubheadline: 'Calorie and protein planning, meal planners and grocery lists in one 47-page PDF.',
   paymentNote: 'Checkout is handled by the payment provider named on the purchase page.',
-  price: 149,
+  price: 119,
   currency: 'INR',
   // Direct Peerseek payment page (not the showcase page), supplied by the owner. Do not edit by hand-guessing.
   paymentUrl: 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment',

@@ -83,7 +83,7 @@ await sctx.close()
 
 // individual products: own pages, owner-set prices, exact owner-supplied checkout links
 const ictx = await b.newContext({ viewport: { width: 1366, height: 800 } }); const ip = await ictx.newPage()
-const prices = { 'gain-smart-guide': '₹129', 'gain-smart-nutrition-planner': '₹149', 'gain-smart-workout-tracker': '₹79', 'gain-smart-12-week-workbook': '₹99', 'gain-smart': '₹399' }
+const prices = { 'gain-smart-guide': '₹129', 'gain-smart-nutrition-planner': '₹119', 'gain-smart-workout-tracker': '₹79', 'gain-smart-12-week-workbook': '₹99', 'gain-smart': '₹399' }
 // exact checkout URLs supplied by the owner (payment pages, not showcase pages)
 const pay = { 'gain-smart-guide': 'https://peerseek.io/meckiul_chisim/products/Vkm7nd/payment', 'gain-smart-nutrition-planner': 'https://peerseek.io/meckiul_chisim/products/Qvdxf7/payment', 'gain-smart-workout-tracker': 'https://peerseek.io/meckiul_chisim/products/Xj0blt/payment', 'gain-smart-12-week-workbook': 'https://peerseek.io/meckiul_chisim/products/0tp5yg/payment', 'gain-smart': 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment' }
 const hits = []; await ictx.route('https://peerseek.io/**', (r) => { hits.push(r.request().url()); return r.abort() })
@@ -117,7 +117,7 @@ ok(JSON.stringify(cardHrefs.sort()) === JSON.stringify(['https://peerseek.io/mec
 await ip.goto(BASE + '/shop', { waitUntil: 'networkidle' })
 ok((await ip.locator('[data-testid=product-card]').count()) === 4, 'shop lists the four individual products as cards')
 const offer = await ip.getByTestId('bundle-offer').innerText()
-ok(offer.includes('₹456') && offer.includes('₹399') && offer.includes('₹57'), 'bundle comparison: ₹456 separately vs ₹399 bundle, ₹57 less')
+ok(offer.includes('₹426') && offer.includes('₹399') && offer.includes('₹27'), 'bundle comparison: ₹426 separately vs ₹399 bundle, ₹27 less')
 ok((await ip.getByTestId('bundle-offer').locator('[data-testid=buy]').getAttribute('href')) === 'https://peerseek.io/meckiul_chisim/products/Mlmtkn/payment', 'bundle buy uses its own payment URL')
 await ip.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
 ok((await ip.getByTestId('bundle-offer').count()) === 1, 'bundle page compares individual vs bundle')
