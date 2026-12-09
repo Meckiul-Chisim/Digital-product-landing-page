@@ -142,6 +142,12 @@ ok((await tp.evaluate(() => document.documentElement.dataset.mode)) === 'light' 
 ok((await tp.getByTestId('hero-visual').locator('.book').count()) === 4, 'hero shows 4 books from catalogue data')
 await tctx.close()
 
+// Bundle page links to every individual product (hero list + "What's inside" cards)
+await page.goto(BASE + '/products/gain-smart', { waitUntil: 'networkidle' })
+for (const slug of ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook']) {
+  ok((await page.locator(`a[href="/products/${slug}"]`).count()) >= 2, `bundle links to ${slug}`)
+}
+
 if (EXTRA) {
   await page.goto(`${BASE}/products/${EXTRA}`, { waitUntil: 'networkidle' })
   ok((await page.locator('[data-testid=buy]').count()) === 0 && (await page.getByText('Currently unavailable').count()) >= 1, 'missing paymentUrl shows unavailable, no buy link')

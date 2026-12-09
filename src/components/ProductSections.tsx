@@ -1,4 +1,7 @@
-import { FileText, ShieldCheck } from 'lucide-react'
+import { ArrowRight, FileText, ShieldCheck } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { products } from '../data'
+import { formatPrice } from '../lib/format'
 import type { Product, SectionKey } from '../data/types'
 import { defaultHeadings, productTypes } from '../data/productTypes'
 import { visibleSections } from '../lib/sections'
@@ -15,12 +18,14 @@ function Section({ k, p }: { k: SectionKey; p: Product }) {
     case 'contents':
       return (<><SectionHeading title={h.title} intro={h.intro} />
         <ol className="grid gap-4 md:grid-cols-2">
-          {p.contents.map((c, i) => (
-            <li key={c.title} className="flex gap-5 rounded-lg border border-line bg-surface p-5">
+          {p.contents.map((c, i) => {
+            const part = c.productSlug ? products.find((x) => x.slug === c.productSlug) : undefined
+            return (<li key={c.title} className="flex gap-5 rounded-lg border border-line bg-surface p-5">
               {p.type === 'guide-bundle' && <div className="hidden w-20 shrink-0 sm:block"><Book title={c.title} label={`Part ${i + 1}`} image={c.image?.src} tone={(['brand', 'ink', 'paper', 'sage'] as const)[i % 4]} /></div>}
               <div className="min-w-0"><p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent"><FileText className="size-4" aria-hidden />Part {i + 1}{c.detail && <span className="font-normal normal-case tracking-normal text-muted">· {c.detail}</span>}</p>
-              <h3 className="text-lg font-bold">{c.title}</h3><p className="mt-1 text-muted">{c.description}</p></div>
-            </li>))}
+              <h3 className="text-lg font-bold">{c.title}</h3><p className="mt-1 text-muted">{c.description}</p>
+              {part && <Link to={`/products/${part.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline">View product{part.price != null && <> · {formatPrice(part.price, part.currency)}</>}<ArrowRight className="size-4" aria-hidden /></Link>}</div>
+            </li>)})}
         </ol></>)
     case 'benefits':
       return (<><SectionHeading title={h.title} />

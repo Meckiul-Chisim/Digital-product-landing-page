@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { Check } from 'lucide-react'
 import { getProduct, getCategory, products } from '../data'
 import { bundleFor, isBundle } from '../lib/bundle'
@@ -34,7 +34,7 @@ export default function ProductDetails() {
             <h1 className="text-4xl font-extrabold sm:text-5xl">{product.heroHeadline}</h1>
             {product.heroSubheadline && <p className="mt-4 text-lg text-muted">{product.heroSubheadline}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-4"><PriceTag product={product} /></div>
-            <ul className="mt-6 space-y-2 text-sm">{product.contents.slice(0, 4).map((c) => <li key={c.title} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />{c.title}</li>)}</ul>
+            <ul className="mt-6 space-y-2 text-sm">{product.contents.slice(0, 4).map((c) => <li key={c.title} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />{c.productSlug ? <Link to={`/products/${c.productSlug}`} className="underline-offset-4 hover:text-accent hover:underline">{c.title}</Link> : c.title}</li>)}</ul>
             <div ref={buyRef} className="mt-6 max-w-xs"><BuyButton product={product} className="w-full" /></div>
             {product.paymentNote && <p className="mt-3 text-xs text-muted">{product.paymentNote}</p>}
           </div>

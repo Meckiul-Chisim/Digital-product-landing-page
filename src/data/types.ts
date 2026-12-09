@@ -39,7 +39,7 @@ export interface Product {
   coverTitle?: string
   coverSubtitle?: string
   status: PublicationStatus
-  contents: { title: string; description: string; detail?: string; image?: ImageAsset }[]
+  contents: { title: string; description: string; detail?: string; image?: ImageAsset; /** Slug of the standalone product this item links to (bundles) */ productSlug?: string }[]
   benefits: { title: string; description: string }[]
   features: string[]
   audience?: { forWho: string[]; notForWho?: string[] }
