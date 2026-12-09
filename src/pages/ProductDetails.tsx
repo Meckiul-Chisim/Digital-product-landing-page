@@ -11,7 +11,6 @@ import { BuyButton, Breadcrumbs, Container, PriceTag, ProductCard, SectionHeadin
 import { ProductVisual } from '../components/Book'
 import ProductSections from '../components/ProductSections'
 import ProductNav from '../components/ProductNav'
-import ProductShortcuts from '../components/ProductShortcuts'
 import StickyBuyBar from '../components/StickyBuyBar'
 import NotFound from './NotFound'
 
@@ -41,7 +40,6 @@ export default function ProductDetails() {
           </div>
           <ProductVisual product={product} large className="rounded-lg border border-line" />
         </div>
-        {isBundle(product) && <ProductShortcuts bundle={product} />}
       </Container>
       <ProductNav product={product} />
       <ProductSections product={product} />
