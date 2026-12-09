@@ -23,12 +23,12 @@ const product: Product = {
   bundleIncludes: ['gain-smart-guide', 'gain-smart-nutrition-planner', 'gain-smart-workout-tracker', 'gain-smart-12-week-workbook'],
   status: 'published',
   contents: [
-    { title: "Beginner's Guide to Affordable Muscle Gain", description: 'Fundamentals, budget-friendly food choices, illustrative meal plans and a structured 12-week approach.', detail: '103 pages' },
-    { title: 'Nutrition Planner', description: 'Calorie and protein worksheets, daily logs, weekly meal planners and grocery lists.', detail: '47 pages · 14 daily logs · 12 weekly planners',
+    { productSlug: 'gain-smart-guide', title: "Beginner's Guide to Affordable Muscle Gain", description: 'Fundamentals, budget-friendly food choices, illustrative meal plans and a structured 12-week approach.', detail: '103 pages' },
+    { productSlug: 'gain-smart-nutrition-planner', title: 'Nutrition Planner', description: 'Calorie and protein worksheets, daily logs, weekly meal planners and grocery lists.', detail: '47 pages · 14 daily logs · 12 weekly planners',
       image: { src: '/products/gain-smart-nutrition-planner/cover.webp', alt: 'GAIN SMART Nutrition Planner cover', width: 720, height: 1019 } },
-    { title: 'Workout Tracker', description: 'Weekly logs for a 3-day full-body routine (Program A) and a 4-day upper/lower routine (Program B).', detail: '32 pages · 12 weekly logs per program',
+    { productSlug: 'gain-smart-workout-tracker', title: 'Workout Tracker', description: 'Weekly logs for a 3-day full-body routine (Program A) and a 4-day upper/lower routine (Program B).', detail: '32 pages · 12 weekly logs per program',
       image: { src: '/products/gain-smart-workout-tracker/cover.webp', alt: 'GAIN SMART Workout Tracker cover', width: 720, height: 1019 } },
-    { title: '12-Week Progress Workbook', description: 'Weekly planning, habit and sleep tracking, progress reviews and reflection pages.', detail: '29 pages',
+    { productSlug: 'gain-smart-12-week-workbook', title: '12-Week Progress Workbook', description: 'Weekly planning, habit and sleep tracking, progress reviews and reflection pages.', detail: '29 pages',
       image: { src: '/products/gain-smart-12-week-workbook/cover.webp', alt: 'GAIN SMART 12-Week Progress Workbook cover', width: 720, height: 1019 } },
   ],
   benefits: [
